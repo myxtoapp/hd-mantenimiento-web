@@ -15,7 +15,7 @@
 <header class="cabecera">
   <div class="contenedor cab-fila">
     <a class="logo" href="#inicio" aria-label="Inicio">
-      <img src="img/ligadura-horizontal.svg" alt="HD · Mantenimiento y reformas" width="150" height="44">
+      <img src="img/ligadura-horizontal-negativo.svg" alt="HD · Mantenimiento y reformas" width="150" height="44">
     </a>
     <button class="menu-btn" aria-expanded="false" aria-label="Abrir menú"><svg class="ico"><use href="#i-menu"/></svg></button>
     <nav class="nav" aria-label="Principal">
@@ -29,7 +29,7 @@
       <a class="btn btn-prim" href="#presupuesto">Pedir presupuesto</a>
     </nav>
     <div class="cab-acciones">
-      <a class="btn btn-prim btn-sm" href="#presupuesto">Pedir presupuesto</a>
+      <a class="btn btn-blanco btn-sm" data-cfg-href="tel" href="#presupuesto"><svg class="ico"><use href="#i-phone"/></svg>Llamar</a>
     </div>
   </div>
 </header>
@@ -39,6 +39,7 @@
 <section class="hero">
   <div class="contenedor hero-grid">
     <div class="hero-texto">
+      <span class="etiqueta">Para comunidades y administradores</span>
       <h1>Un solo contacto para el <em>manten<span class="ste">i</span>miento</em> y los arreglos de tu comunidad.</h1>
       <p class="hero-zona"><svg class="ico"><use href="#i-pin"/></svg> Comunidades y fincas en <b data-cfg="ZONA">Málaga y alrededores</b></p>
       <p class="sub">Fontanería, electricidad, cerrajería, albañilería y pintura en zonas comunes. Una sola llamada o un WhatsApp, presupuesto por escrito, parte con fotos y factura a nombre de la comunidad.</p>
@@ -173,22 +174,22 @@
   </div>
 </section>
 
-<!-- ZONA -->
-<section class="seccion" id="zona">
-  <div class="contenedor zona-grid">
-    <div>
-      <span class="etiqueta">Zona de cobertura</span>
-      <h2>Trabajamos en <span data-cfg="ZONA">Málaga y alrededores</span>.</h2>
-      <p style="color:var(--suave);font-size:1.08rem">Si tu comunidad está en Málaga o en su entorno, podemos atenderla. Estamos cerrando la lista de municipios; si no ves el tuyo, escríbenos y lo vemos.</p>
-      <ul class="lista-mun" data-cfg-municipios></ul>
-    </div>
-    <div class="radar" aria-hidden="true">
-      <svg viewBox="0 0 400 400"><defs><radialGradient id="rg"><stop offset="0" stop-color="#17808F" stop-opacity=".35"/><stop offset="1" stop-color="#17808F" stop-opacity="0"/></radialGradient></defs>
-        <circle cx="200" cy="200" r="190" fill="url(#rg)"/>
-        <g fill="none" stroke="#17808F" stroke-opacity=".35"><circle cx="200" cy="200" r="60"/><circle cx="200" cy="200" r="115"/><circle cx="200" cy="200" r="170" stroke-dasharray="6 7"/></g>
-        <g stroke="#c9d9e8" stroke-width="2"><path d="M20 250 C120 230 160 300 260 270 S360 180 390 190" fill="none"/><path d="M60 60 C110 120 190 120 220 190 S270 330 300 380" fill="none"/></g>
-        <g fill="#1d3d5e"><circle cx="110" cy="130" r="7"/><circle cx="300" cy="120" r="7"/><circle cx="320" cy="280" r="7"/><circle cx="90" cy="290" r="7"/><circle cx="250" cy="340" r="7"/><circle cx="160" cy="60" r="7"/></g>
-        <g transform="translate(176,164)"><path d="M24 70S0 44 0 26a24 24 0 0 1 48 0c0 18-24 44-24 44z" fill="#17808F" stroke="#12263F" stroke-width="3"/><circle cx="24" cy="26" r="9" fill="#12263F"/></g></svg>
+<!-- ZONA · mapa -->
+<section class="seccion zona" id="zona">
+  <div class="contenedor">
+    <div class="cab-sec"><span class="etiqueta">Zona de cobertura</span><h2>Trabajamos en <span data-cfg="ZONA">Málaga y alrededores</span>.</h2><p>Atendemos comunidades de Málaga capital y de los municipios de su entorno. Pasa el ratón o toca un municipio del mapa para ver su nombre.</p></div>
+    <div class="zona-mapa">
+      <figure class="mapa-caja">
+        <svg id="mapa-zona" viewBox="0 0 1000 737" role="img" aria-label="Mapa de Málaga y su área metropolitana con los municipios en los que trabajamos"></svg>
+        <div class="mapa-tip" id="mapa-tip" role="status" hidden></div>
+        <figcaption>Mapa: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (licencia ODbL)</figcaption>
+      </figure>
+      <div class="mapa-lista">
+        <h3>Municipios que cubrimos</h3>
+        <ul class="lista-mun" id="lista-mun" data-cfg-municipios></ul>
+        <p class="mapa-nota">¿Tu comunidad está en el entorno y no aparece? Escríbenos y lo vemos.</p>
+        <a class="btn btn-prim" href="#presupuesto">Pedir presupuesto <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
     </div>
   </div>
 </section>
@@ -299,6 +300,8 @@
 <script src="js/iconos.js"></script>
 <script src="js/comun.js"></script>
 <script src="js/qr.js"></script>
+<script src="js/mapa-datos.js"></script>
+<script src="js/mapa.js"></script>
 <script src="js/principal.js"></script>
 </body>
 </html>

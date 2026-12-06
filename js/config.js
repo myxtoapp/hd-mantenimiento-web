@@ -27,10 +27,11 @@ window.HD_CONFIG = {
   /* Dirección pública del sitio (para los códigos QR). Vacío o [..] = se usa la dirección local */
   URL_SITIO:  '[URL DEL SITIO]',
 
-  /* Zona de cobertura: municipios o barrios (añade o quita los que haga falta) */
+  /* Zona de cobertura: municipios (lista confirmada por el dueño) */
   MUNICIPIOS: [
-    '[MUNICIPIO 1]', '[MUNICIPIO 2]', '[MUNICIPIO 3]',
-    '[MUNICIPIO 4]', '[MUNICIPIO 5]', '[MUNICIPIO 6]'
+    'Málaga', 'Torremolinos', 'Benalmádena', 'Rincón de la Victoria',
+    'Alhaurín de la Torre', 'Alhaurín el Grande', 'Cártama', 'Almogía',
+    'Casabermeja', 'Totalán', 'Mijas', 'Fuengirola'
   ],
 
   /* Condiciones de la oferta 2×1 para administradores */
