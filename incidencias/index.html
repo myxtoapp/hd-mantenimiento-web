@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es" data-titulo="Demo · {EMPRESA} Incidencias (demo)">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Demo · HD Incidencias (demo)</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="../css/estilo.css"><link rel="stylesheet" href="../css/incidencias.css"><link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png"><meta name="theme-color" content="#12263F">
+</head>
+<body class="inc" data-pagina="inicio">
+<main class="contenedor pagina">
+  <span class="etiqueta">Demo clicable</span>
+  <h1><span data-empresa>HD</span> Incidencias: del aviso del vecino al cierre.</h1>
+  <p class="lead">Así funcionaría la herramienta que los administradores reciben gratis con el 2×1. Es una maqueta: los datos son de <b>ejemplo</b> y se guardan solo en este navegador.</p>
+  <div class="flujo">
+    <article class="tarjeta"><span class="n">Paso 1 · Vecino</span><h3>Escanea el QR del portal</h3><p>Cada portal tiene su cartel con QR. El vecino lo escanea, cuenta la avería con una foto y recibe un código de seguimiento.</p><a class="btn btn-prim btn-sm" href="aviso.html?c=ejemplo-a&p=Portal%201"><svg class="ico"><use href="#i-qr"/></svg>Abrir el aviso del vecino</a></article>
+    <article class="tarjeta"><span class="n">Paso 2 · Administrador</span><h3>Gestiona en el panel</h3><p>Todas las comunidades en un tablero por estado. Se mueve cada aviso de recibida a cerrada.</p><a class="btn btn-azul btn-sm" href="panel.html"><svg class="ico"><use href="#i-list"/></svg>Abrir el panel</a></article>
+    <article class="tarjeta"><span class="n">Extra · Cartel</span><h3>Cartel QR para el portal</h3><p>Un cartel listo para imprimir y colgar en el tablón de cada portal.</p><a class="btn btn-borde-azul btn-sm" href="cartel.html"><svg class="ico"><use href="#i-print"/></svg>Ver el cartel de ejemplo</a></article>
+  </div>
+  <div class="hub-grid">
+    <section class="panel-caja"><h2 style="font-size:1.25rem">Los 5 estados de un aviso</h2>
+      <div class="estados-linea">
+        <span class="estado-pill e-recibida"><i></i>Recibida</span><span class="estado-pill e-visita"><i></i>Visita</span><span class="estado-pill e-presupuesto"><i></i>Presupuesto</span><span class="estado-pill e-en_curso"><i></i>En curso</span><span class="estado-pill e-cerrada"><i></i>Cerrada</span>
+      </div>
+      <ul class="reglas" style="margin-top:18px">
+        <li><svg class="ico"><use href="#i-lock"/></svg><span><b>Regla de cierre:</b> una incidencia no se puede cerrar sin la <b>foto del trabajo</b> y la <b>factura</b> adjuntas.</span></li>
+        <li><svg class="ico"><use href="#i-eye"/></svg><span>El vecino sigue su aviso con el <b>código</b>, sin llamar.</span></li>
+        <li><svg class="ico"><use href="#i-camera"/></svg><span>Sin app ni registro para el vecino: se abre en el navegador del móvil.</span></li>
+      </ul></section>
+    <section class="panel-caja"><h2 style="font-size:1.25rem">Datos de la demo</h2><p style="color:var(--suave);font-size:.94rem">Tres comunidades de ejemplo con varios avisos en distintos estados. Lo que crees aquí se queda en tu navegador.</p>
+      <button class="btn btn-borde-azul btn-sm" id="reiniciar"><svg class="ico"><use href="#i-refresh"/></svg>Reiniciar datos de ejemplo</button><div class="mensaje bien" id="msg-reinicio">Datos de ejemplo restaurados.</div></section>
+  </div>
+</main>
+<script src="../js/config.js"></script><script src="../js/iconos.js"></script><script src="../js/comun.js"></script><script src="../js/qr.js"></script><script src="js/almacen.js"></script><script src="js/ui.js"></script>
+<script>document.getElementById("reiniciar").addEventListener("click",function(){HDINC.reiniciar();var m=document.getElementById("msg-reinicio");m.classList.add("visible");setTimeout(function(){m.classList.remove("visible")},2500)})</script>
+</body></html>

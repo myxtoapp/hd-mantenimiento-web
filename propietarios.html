@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es" data-titulo="Servicio para propietarios · {EMPRESA} · {ZONA}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Servicio para propietarios · HD · Mantenimiento en Málaga y alrededores</title>
+<meta name="description" content="Avisos de avería por QR, seguimiento con código y cierre con foto del trabajo y factura para comunidades de propietarios en Málaga y alrededores.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preload" href="fonts/Sora.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/estilo.css">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><meta name="theme-color" content="#12263F">
+</head>
+<body>
+<div class="banda-maqueta"><b>Maqueta de diseño.</b> <span class="largo">Los datos <span class="ph">[entre corchetes]</span> están pendientes de rellenar en <code>js/config.js</code>. </span>Teléfono y WhatsApp: <b>número de prueba</b>. Página de prueba, no es la web definitiva.</div>
+
+<header class="cabecera">
+  <div class="contenedor cab-fila">
+    <a class="logo" href="index.html" aria-label="Inicio">
+      <img src="img/ligadura-horizontal.svg" alt="HD · Mantenimiento y reformas" width="150" height="44">
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-label="Abrir menú"><svg class="ico"><use href="#i-menu"/></svg></button>
+    <nav class="nav" aria-label="Principal">
+      <a href="index.html#servicios">Servicios</a>
+      <a href="index.html#administradores">Administradores</a>
+      <a href="index.html#vecinos">Vecinos</a>
+      <a href="propietarios.html" aria-current="page" class="act">Propietarios</a>
+      <a href="index.html#como-trabajamos">Cómo trabajamos</a>
+      <a href="index.html#zona">Zona</a>
+      <a href="index.html#faq">Preguntas</a>
+      <a class="btn btn-prim" href="index.html#presupuesto">Pedir presupuesto</a>
+    </nav>
+    <div class="cab-acciones">
+      <a class="btn btn-prim btn-sm" href="index.html#presupuesto">Pedir presupuesto</a>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+<!-- 1 · CABECERA DE LA PÁGINA -->
+<section class="p-hero">
+  <div class="contenedor p-hero-grid">
+    <div>
+      <span class="etiqueta">Servicio para propietarios · Málaga y alrededores</span>
+      <h1>Las averías de tu comunidad, del aviso a la factura y sin llamadas de por medio.</h1>
+      <p class="lead">El vecino escanea el QR de su portal, cuenta qué pasa con una foto y el aviso queda registrado. Tú ves en qué punto está con un código, y cuando el trabajo termina recibes la foto y la factura a nombre de la comunidad.</p>
+      <p class="p-nota"><svg class="ico"><use href="#i-check"/></svg> Sin instalar nada: se avisa desde el navegador del móvil. Y si prefieres hablar, también por WhatsApp o por teléfono.</p>
+      <div class="hero-botones">
+        <a class="btn btn-prim" href="incidencias/aviso.html?c=ejemplo-a&amp;p=Portal%201"><svg class="ico"><use href="#i-qr"/></svg>Probar un aviso por QR</a>
+        <a class="btn btn-wa" data-cfg-href="wa" href="index.html#presupuesto"><svg class="ico"><use href="#i-chat"/></svg><span>Escribir por WhatsApp<small data-cfg="WHATSAPP">696 05 05 17</small></span></a>
+        <a class="btn btn-tel" data-cfg-href="tel" href="index.html#presupuesto"><svg class="ico"><use href="#i-phone"/></svg><span>Llamar<small data-cfg="TELEFONO">696 05 05 17</small></span></a>
+      </div>
+    </div>
+    <div class="p-movil" aria-hidden="true">
+      <div class="movil-marco"><div class="movil-pantalla">
+        <div class="movil-barra"><img src="img/pala-negativo.svg" alt="" width="18" height="26"><b>HD Incidencias</b><i>Ejemplo</i></div>
+        <p class="m-t">Cuéntanos qué ocurre</p>
+        <div class="m-campo">Fuga en el garaje, plaza 14</div>
+        <div class="m-foto"><svg class="ico"><use href="#i-camera"/></svg>Añadir foto</div>
+        <div class="m-btn">Enviar aviso</div>
+        <div class="m-qr"><svg class="ico"><use href="#i-qr"/></svg><span>QR del portal<br><small>Cámara y listo. Sin app.</small></span></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="contenedor"><ul class="p-chips">
+    <li><b>1 QR</b> por cada portal</li>
+    <li><b>Fotos</b> en cada aviso</li>
+    <li><b>Código</b> de seguimiento</li>
+    <li><b>Foto + factura</b> para cerrar</li>
+  </ul></div>
+</section>
+
+<!-- 2 · QUÉ ES -->
+<section class="seccion">
+  <div class="contenedor dos-col">
+    <div>
+      <span class="etiqueta">Qué es</span>
+      <h2>Del aviso al cierre, todo en un mismo sitio.</h2>
+      <p style="color:var(--suave);font-size:1.08rem">Es nuestra forma de llevar el mantenimiento de una comunidad: cada portal tiene su cartel con QR, cada aviso se convierte en una incidencia con su estado, sus fotos y su historial, y la hacemos nosotros mismos con un único equipo para todos los oficios.</p>
+      <p style="color:var(--suave);font-size:1.08rem">Así, cuando en la junta alguien pregunta por la humedad del tercero, la respuesta está escrita: qué se vio, qué se presupuestó, qué se hizo y cuánto costó.</p>
+      <p style="color:var(--suave);font-size:1.08rem">No sustituye al administrador ni a vuestras reglas: se adapta a la forma en que ya os organizáis. Y si tu administrador lleva varias comunidades, tiene el tablero para verlas todas.</p>
+    </div>
+    <div class="mock-panel claro" aria-hidden="true">
+      <div class="mock-top"><span><b>HD</b> Incidencias · tablero</span><span class="eje">Ejemplo</span></div>
+      <div class="mock-cols">
+        <div class="mock-col"><h5>Recibida</h5><div class="mock-card u"><b>Fuga en garaje</b>Comunidad Ejemplo A</div></div>
+        <div class="mock-col"><h5>Visita</h5><div class="mock-card"><b>Humedad en 3.º</b>Comunidad Ejemplo A</div></div>
+        <div class="mock-col"><h5>Presupuesto</h5><div class="mock-card"><b>Luz del portal</b>Residencial Ejemplo B</div></div>
+        <div class="mock-col"><h5>Cerrada</h5><div class="mock-card c"><b>Puerta del portal</b>Edificio Ejemplo C</div></div>
+      </div>
+      <div class="mock-pie"><svg class="ico"><use href="#i-check"/></svg>Cierre con foto del trabajo y factura adjunta</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · DE UN VISTAZO -->
+<section class="seccion gris">
+  <div class="contenedor">
+    <div class="cab-sec"><span class="etiqueta">De un vistazo</span><h2>El servicio, en una tabla.</h2></div>
+    <dl class="ficha">
+      <div><dt>Qué es</dt><dd>Mantenimiento y arreglos de comunidades, con avisos y seguimiento por QR</dd></div>
+      <div><dt>Para</dt><dd>Presidentes, propietarios y administradores de fincas</dd></div>
+      <div><dt>Dónde</dt><dd data-cfg="ZONA">Málaga y alrededores</dd></div>
+      <div><dt>Cómo se avisa</dt><dd>QR del portal, WhatsApp o teléfono; sin app ni registro</dd></div>
+      <div><dt>Seguimiento</dt><dd>Código por aviso, con estado e historial</dd></div>
+      <div><dt>Antes de trabajar</dt><dd>Presupuesto por escrito, aceptado por la comunidad</dd></div>
+      <div><dt>Cierre</dt><dd>Solo con la foto del trabajo y la factura adjuntas</dd></div>
+      <div><dt>Precio</dt><dd><span class="ph">[PRECIOS: pendientes de definir]</span></dd></div>
+      <div><dt>Probarlo</dt><dd>Demo clicable, con datos de ejemplo</dd></div>
+      <div><dt>Empresa</dt><dd><span class="ph" data-cfg="TITULAR">[TITULAR / RAZÓN SOCIAL]</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 4 · LOS DOS LADOS -->
+<section class="seccion">
+  <div class="contenedor">
+    <div class="cab-sec"><span class="etiqueta">Los dos lados</span><h2>Mírelo desde el portal y desde la junta.</h2><p>En el primero eres el vecino que ve la avería. En el segundo eres quien tiene que responder por ella.</p></div>
+    <div class="lados">
+      <article class="lado"><span class="n">1</span><h3>Lo que ve el vecino</h3><p>Escanea el cartel del portal con la cámara, escribe qué pasa, adjunta una foto y envía. Recibe un código para consultar el estado cuando quiera.</p><a class="btn btn-borde-azul btn-sm" href="incidencias/aviso.html?c=ejemplo-a&amp;p=Portal%201">Ver el aviso del vecino</a></article>
+      <article class="lado"><span class="n">2</span><h3>Lo que ve quien gestiona</h3><p>El aviso entra en el tablero con su foto. Se visita, se presupuesta, se ejecuta y se cierra: cada paso queda fechado y con sus documentos.</p><a class="btn btn-borde-azul btn-sm" href="incidencias/panel.html">Ver el panel</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · TRES PREGUNTAS -->
+<section class="seccion gris">
+  <div class="contenedor">
+    <div class="cab-sec"><span class="etiqueta">Te suena</span><h2>Tres preguntas que se repiten en cada comunidad.</h2><p>Si alguna te suena, este servicio está pensado para ti.</p></div>
+    <div class="rejilla c3">
+      <article class="pregunta"><h3>¿Cuántos vecinos han avisado ya de la misma luz fundida?</h3><p>Con el QR, el primer aviso queda registrado y los siguientes lo encuentran. Se gestiona una vez, con fotos, en lugar de diez llamadas.</p></article>
+      <article class="pregunta"><h3>¿En qué punto está cada arreglo de cada edificio?</h3><p>Cada incidencia tiene su estado: recibida, visita, presupuesto, en curso o cerrada. Lo ves de un vistazo, sin preguntar a nadie.</p></article>
+      <article class="pregunta"><h3>Si en la junta preguntan si aquello se arregló, ¿con qué lo demuestras?</h3><p>Con el expediente: fechas, presupuesto, foto del trabajo terminado y factura a nombre de la comunidad.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · SEIS COSAS -->
+<section class="seccion">
+  <div class="contenedor">
+    <div class="cab-sec"><span class="etiqueta">Qué te quitas de encima</span><h2>Seis cosas que dejas de hacer a mano.</h2></div>
+    <div class="rejilla c2 c3">
+      <article class="tarjeta"><div class="icono"><svg class="ico"><use href="#i-qr"/></svg></div><h3>El vecino avisa solo, con el QR</h3><p>Un cartel por portal, listo para imprimir. Se escanea con la cámara y se envía el aviso con foto.</p></article>
+      <article class="tarjeta"><div class="icono"><svg class="ico"><use href="#i-list"/></svg></div><h3>Todo en un tablero</h3><p>Los avisos de todas las comunidades, ordenados por estado y por comunidad.</p></article>
+      <article class="tarjeta"><div class="icono"><svg class="ico"><use href="#i-users"/></svg></div><h3>Un solo equipo para los oficios</h3><p>Fontanería, electricidad, cerrajería, albañilería y pintura con un único interlocutor. No hay que buscar a cada gremio.</p></article>
+      <article class="tarjeta"><div class="icono"><svg class="ico"><use href="#i-file"/></svg></div><h3>Presupuesto escrito, antes</h3><p>Nada se ejecuta sin que la comunidad lo haya aceptado por escrito.</p></article>
+      <article class="tarjeta"><div class="icono"><svg class="ico"><use href="#i-camera"/></svg></div><h3>Parte con fotos</h3><p>Al terminar, un parte con fotos del resultado, listo para enseñar en la junta.</p></article>
+      <article class="tarjeta"><div class="icono"><svg class="ico"><use href="#i-lock"/></svg></div><h3>Se cierra con foto y factura</h3><p>No se da por cerrada una incidencia sin la foto del trabajo y la factura. Siempre.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · CÓMO EMPEZAMOS -->
+<section class="seccion gris">
+  <div class="contenedor">
+    <div class="cab-sec"><span class="etiqueta">Cómo empezamos</span><h2>Ponerlo en marcha en tu comunidad.</h2><p>Lo hacemos contigo, en este orden, y la comunidad sigue funcionando como siempre.</p></div>
+    <ol class="pasos-ini">
+      <li><b>1</b><h3>Hablamos y vemos la comunidad</h3><p>Nos cuentas cómo es: portales, garajes, zonas comunes y quién gestiona hoy los avisos.</p></li>
+      <li><b>2</b><h3>Sacamos el QR de cada portal</h3><p>Preparamos el cartel con su código QR, listo para imprimir y colgar en el tablón.</p></li>
+      <li><b>3</b><h3>Os damos el contacto único</h3><p>Un teléfono y un WhatsApp para todo, y el acceso al tablero si lo gestiona un administrador.</p></li>
+      <li><b>4</b><h3>Lo ajustamos a vuestra forma de trabajar</h3><p>Tipos de aviso, quién aprueba los presupuestos y a quién se informa en cada paso.</p></li>
+    </ol>
+    <blockquote class="cita"><b>El servicio se adapta a la comunidad, no al revés.</b> Si en tu comunidad se decide de otra manera, se cambia el proceso nuestro, no vuestra costumbre.</blockquote>
+  </div>
+</section>
+
+<!-- 8 · EXPEDIENTE -->
+<section class="seccion">
+  <div class="contenedor dos-col">
+    <div>
+      <span class="etiqueta">El expediente</span>
+      <h2>Cada avería queda escrita de principio a fin.</h2>
+      <p style="color:var(--suave);font-size:1.08rem">Quién hizo qué, cuándo y con qué documentos. El control de cada incidencia lo tiene la comunidad, o su administrador.</p>
+      <ul class="lista-exp">
+        <li><svg class="ico"><use href="#i-shield"/></svg><span><b>El cierre lo valida quien gestiona.</b> Nosotros aportamos el trabajo, la foto y la factura; la comunidad da el visto bueno.</span></li>
+        <li><svg class="ico"><use href="#i-list"/></svg><span><b>Cada cambio lleva fecha.</b> El historial sirve cuando preguntan por una avería de hace meses.</span></li>
+        <li><svg class="ico"><use href="#i-file"/></svg><span><b>Todo cuelga de la misma incidencia:</b> la foto del vecino, el presupuesto, la foto del trabajo y la factura.</span></li>
+      </ul>
+    </div>
+    <div class="hist-card" aria-hidden="true">
+      <h4>Historial · INC-2026-0001 <i>Ejemplo</i></h4>
+      <ol>
+        <li><b>Recibida</b><span>Aviso del vecino por QR, con foto</span></li>
+        <li><b>Visita</b><span>Se revisa en la comunidad y se hacen fotos</span></li>
+        <li><b>Presupuesto</b><span>Por escrito, pendiente de aceptación</span></li>
+        <li><b>En curso</b><span>Trabajo en ejecución</span></li>
+        <li><b>Cerrada</b><span>Con la foto del trabajo y la factura adjuntas</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · PRECIO -->
+<section class="seccion gris">
+  <div class="contenedor">
+    <div class="cab-sec"><span class="etiqueta">Precio</span><h2>Cuánto cuesta.</h2></div>
+    <div class="precio-caja"><p><span class="ph">[PRECIOS Y CONDICIONES: pendientes de definir]</span></p><p>Cada trabajo se presupuesta por escrito antes de empezar. Para administradores de fincas, la herramienta de incidencias va incluida con el <b>2×1</b> <span class="ph" data-cfg="CONDICIONES_2X1">[CONDICIONES DE LA OFERTA 2×1: pendientes de definir]</span>.</p></div>
+  </div>
+</section>
+
+<!-- 10 · FAQ -->
+<section class="seccion">
+  <div class="contenedor">
+    <div class="cab-sec"><span class="etiqueta">Preguntas frecuentes</span><h2>Lo que suelen preguntarnos antes de empezar.</h2></div>
+    <div class="faq">
+      <details><summary>¿Los vecinos tienen que instalar una aplicación?</summary><p>No. Escanean el QR del portal con la cámara del móvil y el aviso se rellena desde el navegador, sin instalar nada ni crear una cuenta.</p></details>
+      <details><summary>¿Cómo sabe el vecino si su avería está en marcha?</summary><p>Al enviar el aviso recibe un código de seguimiento. Con él puede consultar en qué estado está, sin necesidad de llamar.</p></details>
+      <details><summary>¿Y si el vecino prefiere llamar o escribir?</summary><p>También se puede avisar por teléfono o por WhatsApp (<span data-cfg="TELEFONO">696 05 05 17</span>, número de prueba). El aviso queda registrado igual.</p></details>
+      <details><summary>¿Se puede cerrar una incidencia sin justificarla?</summary><p>No. Una incidencia solo se cierra con la foto del trabajo terminado y la factura adjuntas, para que el expediente llegue completo a la junta.</p></details>
+      <details><summary>¿Trabajáis con varias comunidades del mismo administrador?</summary><p>Sí: un único contacto para toda la cartera y un tablero donde se ven los avisos de cada comunidad.</p></details>
+      <details><summary>¿Qué zona cubrís?</summary><p>Atendemos comunidades en <span data-cfg="ZONA">Málaga y alrededores</span>. Si la tuya está en el entorno, escríbenos y lo vemos.</p></details>
+      <details><summary>¿Se puede probar antes?</summary><p>Sí. La demo recoge un aviso de principio a fin con datos de ejemplo: <a href="incidencias/">entra en la demo</a>. Para ponerlo en tu comunidad, cuéntanos cómo es y lo preparamos.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · OPINIÓN -->
+<section class="seccion gris">
+  <div class="contenedor">
+    <div class="cab-sec"><span class="etiqueta">Quién lo usa</span><h2>Comunidades que ya trabajan así.</h2></div>
+    <blockquote class="testimonio"><p><span class="ph">[TESTIMONIO PENDIENTE: se incluirá la opinión de una comunidad o administración real, con su permiso]</span></p></blockquote>
+  </div>
+</section>
+
+<!-- 12 · CONTACTO -->
+<section class="p-cta">
+  <div class="contenedor p-cta-grid">
+    <div>
+      <h2>Cuéntanos cómo es tu comunidad y lo preparamos.</h2>
+      <ul class="p-cta-lista">
+        <li><svg class="ico"><use href="#i-pin"/></svg>Una comunidad en <b data-cfg="ZONA">Málaga y alrededores</b></li>
+        <li><svg class="ico"><use href="#i-qr"/></svg>El QR y el cartel de cada portal, listos para imprimir</li>
+        <li><svg class="ico"><use href="#i-users"/></svg>Un solo contacto para todos los oficios</li>
+      </ul>
+    </div>
+    <div class="p-cta-botones">
+      <a class="btn btn-wa" data-cfg-href="wa" href="index.html#presupuesto"><svg class="ico"><use href="#i-chat"/></svg><span>Escribir por WhatsApp<small data-cfg="WHATSAPP">696 05 05 17</small></span></a>
+      <a class="btn btn-tel" data-cfg-href="tel" href="index.html#presupuesto"><svg class="ico"><use href="#i-phone"/></svg><span>Llamar<small data-cfg="TELEFONO">696 05 05 17</small></span></a>
+      <a class="btn btn-borde" href="index.html#presupuesto">Pedir presupuesto</a>
+      <a class="btn btn-borde" href="incidencias/">Probar la demo</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie-grid">
+      <div>
+        <a class="logo" href="index.html"><img src="img/ligadura-horizontal-negativo.svg" alt="HD · Mantenimiento y reformas" width="150" height="44"></a>
+        <p style="margin-top:14px;max-width:330px">Mantenimiento y arreglo de fincas y comunidades de propietarios en <span data-cfg="ZONA">Málaga y alrededores</span>.</p>
+      </div>
+      <div><h4>Contacto</h4><ul>
+        <li><a data-cfg-href="tel" href="index.html#presupuesto" data-cfg="TELEFONO">696 05 05 17</a></li>
+        <li><a data-cfg-href="mail" href="index.html#presupuesto" data-cfg="EMAIL">[EMAIL]</a></li>
+        <li data-cfg="DIRECCION">[DIRECCIÓN]</li>
+        <li><a data-cfg-instagram href="#" target="_blank" rel="noopener">Instagram</a></li>
+      </ul></div>
+      <div><h4>La web</h4><ul>
+        <li><a href="index.html#servicios">Servicios</a></li><li><a href="index.html#administradores">Administradores (2×1)</a></li><li><a href="index.html#vecinos">Presidentes y vecinos</a></li><li><a href="propietarios.html">Servicio para propietarios</a></li><li><a href="incidencias/">Demo de incidencias</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="aviso-legal.html">Aviso legal</a></li><li><a href="privacidad.html">Política de privacidad</a></li><li><a href="cookies.html">Cookies</a></li>
+      </ul></div>
+    </div>
+    <div class="pie-legal"><span>© <span id="anio">2026</span> <span data-empresa>HD</span> · <span data-cfg="TITULAR" class="ph">[TITULAR / RAZÓN SOCIAL]</span> · <span data-cfg="NIF" class="ph">[NIF/CIF]</span></span><span>Maqueta de diseño</span></div>
+  </div>
+</footer>
+
+<div class="barra-movil">
+  <a class="btn btn-wa" data-cfg-href="wa" href="index.html#presupuesto"><svg class="ico"><use href="#i-chat"/></svg>WhatsApp</a>
+  <a class="btn btn-tel" data-cfg-href="tel" href="index.html#presupuesto"><svg class="ico"><use href="#i-phone"/></svg>Llamar</a>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/iconos.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/qr.js"></script>
+
+</body>
+</html>

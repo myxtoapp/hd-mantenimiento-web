@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es" data-titulo="Cartel QR del portal · {EMPRESA} Incidencias (demo)">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cartel QR del portal · HD Incidencias (demo)</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="../css/estilo.css"><link rel="stylesheet" href="../css/incidencias.css"><link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png"><meta name="theme-color" content="#12263F">
+</head>
+<body class="inc" data-pagina="cartel">
+<main class="contenedor pagina">
+  <div class="no-imprimir"><span class="badge eje">Demo · cartel de ejemplo</span>
+  <h1 style="margin-top:8px">Cartel QR para el portal</h1>
+  <p class="lead">Un cartel por portal, listo para imprimir y colgar en el tablón. El QR lleva directamente al aviso de esa comunidad y ese portal.</p></div>
+  <div class="cartel-layout" style="margin-top:22px">
+    <div class="cartel-ctrl panel-caja">
+      <div class="campo"><label for="c-com">Comunidad</label><select id="c-com"></select></div>
+      <div class="campo"><label for="c-portal">Portal o zona</label><select id="c-portal"></select></div>
+      <button class="btn btn-azul" id="imprimir" style="width:100%"><svg class="ico"><use href="#i-print"/></svg>Imprimir / guardar PDF</button>
+      <p style="font-size:.84rem;color:var(--suave);margin:14px 0 0">El QR apunta a: <span id="url-qr" style="word-break:break-all"></span></p>
+      <p style="font-size:.82rem;color:var(--suave);margin:8px 0 0">En local solo funciona en este ordenador. Cuando la web esté publicada, se pone la dirección real en <code>URL_SITIO</code> de <code>js/config.js</code>.</p>
+    </div>
+    <div class="cartel" id="cartel">
+      <span class="sello-ejemplo">EJEMPLO</span>
+      <div class="cartel-top">
+        <div class="logo"><img src="../img/ligadura-horizontal-negativo.svg" alt="HD · Mantenimiento y reformas" width="150" height="44"></div>
+        <h2>¿Algo no funciona en el edificio?</h2><p>Escanea el código y avísanos desde el móvil.</p>
+      </div>
+      <div class="cartel-qr"><div class="qr-caja" id="qr"></div>
+        <div class="cartel-donde"><span id="p-com">Comunidad</span><small id="p-portal">Portal</small></div></div>
+      <div class="cartel-pasos"><div><b>1</b>Escanea el QR con la cámara</div><div><b>2</b>Cuenta qué pasa y haz una foto</div><div><b>3</b>Sigue tu aviso con el código</div></div>
+      <div class="cartel-pie">Sin descargar nada · Sin registrarte<br>También por WhatsApp: <b class="ph" data-cfg="WHATSAPP">[WHATSAPP]</b> · Tel. <b class="ph" data-cfg="TELEFONO">[TELÉFONO]</b></div>
+    </div>
+  </div>
+</main>
+<script src="../js/config.js"></script><script src="../js/iconos.js"></script><script src="../js/comun.js"></script><script src="../js/qr.js"></script><script src="js/almacen.js"></script><script src="js/ui.js"></script>
+<script src="js/cartel.js"></script>
+</body></html>

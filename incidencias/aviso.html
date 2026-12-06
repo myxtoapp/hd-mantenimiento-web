@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es" data-titulo="Avisar de una avería · {EMPRESA} Incidencias (demo)">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Avisar de una avería · HD Incidencias (demo)</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="../css/estilo.css"><link rel="stylesheet" href="../css/incidencias.css"><link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png"><meta name="theme-color" content="#12263F">
+</head>
+<body class="inc" data-pagina="aviso">
+<main class="contenedor pagina"><div class="movil-marco">
+  <span class="badge eje">Demo · datos de ejemplo</span>
+  <h1 style="margin-top:8px">Cuéntanos qué ocurre</h1>
+  <p class="lead" style="font-size:1rem">Has escaneado el QR de tu comunidad. Rellena el aviso y te daremos un código para seguirlo.</p>
+  <div id="vista-form">
+    <div class="donde"><svg class="ico"><use href="#i-building"/></svg><div><b id="com-nombre">Comunidad</b><span id="com-dir"></span></div></div>
+    <form class="panel-caja" id="form-aviso" novalidate>
+      <div class="campo" id="campo-com" hidden><label for="a-com">Comunidad</label><select id="a-com"></select></div>
+      <div class="campo"><label for="a-portal">¿Dónde? (portal o zona) <i>*</i></label><select id="a-portal"></select></div>
+      <div class="campo"><label for="a-tipo">¿Qué tipo de avería es? <i>*</i></label><select id="a-tipo"></select></div>
+      <div class="campo"><label for="a-desc">Descripción <i>*</i></label><textarea id="a-desc" placeholder="Qué ha pasado, en qué planta, desde cuándo…"></textarea><div class="msg-error">Cuéntanos qué ocurre (mínimo 10 caracteres).</div></div>
+      <div class="campo"><label>Foto (recomendado)</label>
+        <div class="foto-sub"><label class="foto-btn" id="foto-btn"><svg class="ico"><use href="#i-camera"/></svg><span>Hacer o elegir una foto</span><input type="file" id="a-foto" accept="image/*" capture="environment"></label>
+        <div class="foto-prev" id="foto-prev"><img alt="Vista previa de la foto"><button type="button" id="foto-quitar" aria-label="Quitar foto"><svg class="ico"><use href="#i-x"/></svg></button></div></div></div>
+      <div class="campo"><label for="a-contacto">Teléfono o correo para avisarte (opcional)</label><input id="a-contacto" autocomplete="off"></div>
+      <label class="check"><input type="checkbox" id="a-urg"><span>Es urgente (hay riesgo o está afectando a varios vecinos)</span></label>
+      <button class="btn btn-prim" type="submit" style="width:100%">Enviar aviso <svg class="ico"><use href="#i-arrow"/></svg></button>
+    </form>
+  </div>
+  <div id="vista-ok" hidden class="panel-caja cuadro-ok">
+    <div class="tic"><svg class="ico"><use href="#i-check"/></svg></div>
+    <h2 style="font-size:1.4rem">¡Aviso recibido!</h2>
+    <p style="color:var(--suave)">Guarda este código para ver en qué punto está tu aviso:</p>
+    <div class="codigo-grande" id="codigo">INC-0000</div>
+    <div class="admin-botones" style="justify-content:center;display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn btn-azul" id="ver-seg" href="seguimiento.html"><svg class="ico"><use href="#i-eye"/></svg>Ver el seguimiento</a>
+      <button class="btn btn-borde-azul" id="copiar" type="button"><svg class="ico"><use href="#i-copy"/></svg>Copiar código</button>
+    </div>
+    <p style="margin:18px 0 0;font-size:.88rem;color:var(--suave)">Demo: el aviso se ha guardado solo en este navegador. Míralo en el <a href="panel.html">panel del administrador</a>.</p>
+  </div>
+</div></main>
+<script src="../js/config.js"></script><script src="../js/iconos.js"></script><script src="../js/comun.js"></script><script src="../js/qr.js"></script><script src="js/almacen.js"></script><script src="js/ui.js"></script>
+<script src="js/aviso.js"></script>
+</body></html>
