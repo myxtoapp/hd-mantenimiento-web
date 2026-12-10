@@ -37,5 +37,5 @@ Backend, envío real del formulario, cookies/analítica, fotos reales, publicaci
 
 ## Identidad v2 (Ligadura HD)
 - Paleta #12263F / #D4984C (dorado de los flyers; #8C5D22 para texto sobre claro) / #5B6B7F / #EDF1F5; Sora + Inter autoalojadas en `fonts/`. Logos en `img/`, vídeo del hero en `media/` (v3 pala→logo, 60 fps original en branding/ronda-4/video).
-- `propietarios.html` = «Servicio para propietarios» (+ teaser en la home). Teléfono y WhatsApp: **número de prueba** 696 05 05 17 (config.js). ZONA = «Málaga y alrededores».
+- `propietarios.html` = «Servicio para propietarios» (+ teaser en la home). Teléfono y WhatsApp: 610 150 591 (Hernán Durruty) (config.js). ZONA = «Málaga y alrededores».
 - Solo local: `python3 -m http.server 8781 --bind 127.0.0.1`. No publicado. Copia de la versión anterior: /workspace/fincas/web-ronda1-backup

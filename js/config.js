@@ -10,9 +10,9 @@ window.HD_CONFIG = {
 
   /* Contacto y zona */
   ZONA:       'Málaga y alrededores',   // zona de servicio (confirmada)
-  TELEFONO:   '696 05 05 17',           // ⚠ NÚMERO DE PRUEBA (tel:+34696050517). Sustituir por el definitivo
-  WHATSAPP:   '34696050517',            // ⚠ NÚMERO DE PRUEBA (https://wa.me/34696050517). Con prefijo, solo cifras
-  WHATSAPP_VISIBLE: '696 05 05 17',     // cómo se muestra el número de WhatsApp en la web
+  TELEFONO:   '610 150 591',            // Hernán Durruty (tel:+34610150591)
+  WHATSAPP:   '34610150591',            // https://wa.me/34610150591. Con prefijo, solo cifras
+  WHATSAPP_VISIBLE: '610 150 591',     // cómo se muestra el número de WhatsApp en la web
   EMAIL:      '[EMAIL]',
   DIRECCION:  '[DIRECCIÓN]',
   HORARIO:    '[HORARIO DE OFICINA]',
