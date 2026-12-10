@@ -22,7 +22,7 @@
   function hace(h) { return new Date(Date.now() - h * 3600e3).toISOString(); }
 
   function semilla() {
-    var f1 = ilustracion('Foto del vecino', '#cfe0f0', '#9fb8d1'), f2 = ilustracion('Trabajo terminado', '#E3F1F3', '#a6d8da');
+    var f1 = ilustracion('Foto del vecino', '#cfe0f0', '#9fb8d1'), f2 = ilustracion('Trabajo terminado', '#FBF1E3', '#EBCB9A');
     function inc(n, com, portal, tipo, desc, estado, h, extra) {
       var o = { codigo: 'INC-2026-' + ('000' + n).slice(-4), comunidadId: com, portal: portal, tipo: tipo, descripcion: desc, urgente: false, contacto: '', fotoAviso: f1, estado: estado, creada: hace(h), historial: [{ estado: 'recibida', fecha: hace(h), nota: 'Aviso recibido por QR.' }], fotoTrabajo: null, factura: null, ejemplo: true };
       var pasos = { visita: 1, presupuesto: 2, en_curso: 3, cerrada: 4 }, notas = { visita: 'Visita programada con el técnico.', presupuesto: 'Presupuesto enviado al administrador.', en_curso: 'Presupuesto aceptado. Trabajo en marcha.', cerrada: 'Trabajo terminado y facturado.' };
