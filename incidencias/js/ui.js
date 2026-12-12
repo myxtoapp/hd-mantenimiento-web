@@ -3,7 +3,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     var act = document.body.getAttribute('data-pagina') || '';
     function a(href, id, txt) { return '<a href="' + href + '"' + (act === id ? ' class="act"' : '') + '>' + txt + '</a>'; }
-    var h = '<div class="banda-demo"><b>DEMO</b> · Maqueta clicable con datos de <b>ejemplo</b>. Se guarda solo en tu navegador; no se envía nada.</div>' +
+    var h = '<div class="banda-demo"><b>DEMO</b> · Demo clicable con datos de <b>ejemplo</b>. Se guarda solo en tu navegador; no se envía nada.</div>' +
       '<header class="cab-inc"><div class="contenedor cab-inc-fila">' +
       '<a class="logo" href="index.html"><img src="../img/pala.svg" alt="" width="30" height="44" style="height:40px;width:auto"><span class="logo-texto"><b><span data-empresa>HD</span> Incidencias</b><small>Demo</small></span></a>' +
       '<nav class="nav-inc">' + a('index.html', 'inicio', 'Cómo funciona') + a('aviso.html?c=ejemplo-a&p=Portal%201', 'aviso', 'Aviso del vecino') + a('panel.html', 'panel', 'Panel del administrador') + a('cartel.html', 'cartel', 'Cartel QR') +

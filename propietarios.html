@@ -5,13 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Servicio para propietarios · HD · Mantenimiento en Málaga y alrededores</title>
 <meta name="description" content="Avisos de avería por QR, seguimiento con código y cierre con foto del trabajo y factura para comunidades de propietarios en Málaga y alrededores.">
-<meta name="robots" content="noindex,nofollow">
 <link rel="preload" href="fonts/Sora.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/estilo.css">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><meta name="theme-color" content="#12263F">
 </head>
 <body>
-<div class="banda-maqueta"><b>Maqueta de diseño.</b> <span class="largo">Los datos <span class="ph">[entre corchetes]</span> están pendientes de rellenar en <code>js/config.js</code>. </span>Página de prueba, no es la web definitiva.</div>
-
 <header class="cabecera">
   <div class="contenedor cab-fila">
     <a class="logo" href="index.html" aria-label="Inicio">
@@ -20,7 +17,7 @@
     <button class="menu-btn" aria-expanded="false" aria-label="Abrir menú"><svg class="ico"><use href="#i-menu"/></svg></button>
     <nav class="nav" aria-label="Principal">
       <a href="index.html#servicios">Servicios</a>
-      <a href="index.html#administradores">Administradores</a>
+      <a href="index.html#planes">Planes</a>
       <a href="index.html#vecinos">Vecinos</a>
       <a href="propietarios.html" aria-current="page" class="act">Propietarios</a>
       <a href="index.html#como-trabajamos">Cómo trabajamos</a>
@@ -45,8 +42,8 @@
       <p class="p-nota"><svg class="ico"><use href="#i-check"/></svg> Sin instalar nada: se avisa desde el navegador del móvil. Y si prefieres hablar, también por WhatsApp o por teléfono.</p>
       <div class="hero-botones">
         <a class="btn btn-prim" href="incidencias/aviso.html?c=ejemplo-a&amp;p=Portal%201"><svg class="ico"><use href="#i-qr"/></svg>Probar un aviso por QR</a>
-        <a class="btn btn-wa" data-cfg-href="wa" href="index.html#presupuesto"><svg class="ico"><use href="#i-chat"/></svg><span>Escribir por WhatsApp<small data-cfg="WHATSAPP">610 150 591</small></span></a>
-        <a class="btn btn-tel" data-cfg-href="tel" href="index.html#presupuesto"><svg class="ico"><use href="#i-phone"/></svg><span>Llamar<small data-cfg="TELEFONO">610 150 591</small></span></a>
+        <a class="btn btn-wa" data-cfg-href="wa" href="index.html#presupuesto"><svg class="ico"><use href="#i-chat"/></svg><span>Escribir por WhatsApp<small data-cfg="WHATSAPP">605 455 659</small></span></a>
+        <a class="btn btn-tel" data-cfg-href="tel" href="index.html#presupuesto"><svg class="ico"><use href="#i-phone"/></svg><span>Llamar<small data-cfg="TELEFONO">605 455 659</small></span></a>
       </div>
     </div>
     <div class="p-movil" aria-hidden="true">
@@ -103,9 +100,9 @@
       <div><dt>Seguimiento</dt><dd>Código por aviso, con estado e historial</dd></div>
       <div><dt>Antes de trabajar</dt><dd>Presupuesto por escrito, aceptado por la comunidad</dd></div>
       <div><dt>Cierre</dt><dd>Solo con la foto del trabajo y la factura adjuntas</dd></div>
-      <div><dt>Precio</dt><dd><span class="ph">[PRECIOS: pendientes de definir]</span></dd></div>
+      <div><dt>Precio</dt><dd>Desde 1,25 € por vivienda al mes, sin IVA, según el plan. <a href="index.html#planes">Ver los planes</a></dd></div>
       <div><dt>Probarlo</dt><dd>Demo clicable, con datos de ejemplo</dd></div>
-      <div><dt>Empresa</dt><dd><span class="ph" data-cfg="TITULAR">[TITULAR / RAZÓN SOCIAL]</span></dd></div>
+      <div><dt>Empresa</dt><dd>HD Mantenimiento · <span data-cfg="TITULAR">Hernán Durruty</span></dd></div>
     </dl>
   </div>
 </section>
@@ -113,7 +110,7 @@
 <!-- 4 · LOS DOS LADOS -->
 <section class="seccion">
   <div class="contenedor">
-    <div class="cab-sec"><span class="etiqueta">Los dos lados</span><h2>Mírelo desde el portal y desde la junta.</h2><p>En el primero eres el vecino que ve la avería. En el segundo eres quien tiene que responder por ella.</p></div>
+    <div class="cab-sec"><span class="etiqueta">Los dos lados</span><h2>Míralo desde el portal y desde la junta.</h2><p>En el primero eres el vecino que ve la avería. En el segundo eres quien tiene que responder por ella.</p></div>
     <div class="lados">
       <article class="lado"><span class="n">1</span><h3>Lo que ve el vecino</h3><p>Escanea el cartel del portal con la cámara, escribe qué pasa, adjunta una foto y envía. Recibe un código para consultar el estado cuando quiera.</p><a class="btn btn-borde-azul btn-sm" href="incidencias/aviso.html?c=ejemplo-a&amp;p=Portal%201">Ver el aviso del vecino</a></article>
       <article class="lado"><span class="n">2</span><h3>Lo que ve quien gestiona</h3><p>El aviso entra en el tablero con su foto. Se visita, se presupuesta, se ejecuta y se cierra: cada paso queda fechado y con sus documentos.</p><a class="btn btn-borde-azul btn-sm" href="incidencias/panel.html">Ver el panel</a></article>
@@ -180,7 +177,7 @@
       <ol>
         <li><b>Recibida</b><span>Aviso del vecino por QR, con foto</span></li>
         <li><b>Visita</b><span>Se revisa en la comunidad y se hacen fotos</span></li>
-        <li><b>Presupuesto</b><span>Por escrito, pendiente de aceptación</span></li>
+        <li><b>Presupuesto</b><span>Por escrito, a la espera de aceptación</span></li>
         <li><b>En curso</b><span>Trabajo en ejecución</span></li>
         <li><b>Cerrada</b><span>Con la foto del trabajo y la factura adjuntas</span></li>
       </ol>
@@ -192,7 +189,7 @@
 <section class="seccion gris">
   <div class="contenedor">
     <div class="cab-sec"><span class="etiqueta">Precio</span><h2>Cuánto cuesta.</h2></div>
-    <div class="precio-caja"><p><span class="ph">[PRECIOS Y CONDICIONES: pendientes de definir]</span></p><p>Cada trabajo se presupuesta por escrito antes de empezar. Para administradores de fincas, la herramienta de incidencias va incluida con el <b>2×1</b> <span class="ph" data-cfg="CONDICIONES_2X1">[CONDICIONES DE LA OFERTA 2×1: pendientes de definir]</span>.</p></div>
+    <div class="precio-caja"><p>Tres planes de mantenimiento, <b>desde 1,25 € por vivienda al mes</b> (sin IVA). La app HD Incidencias va incluida en todos, sin coste extra.</p><p>Cada trabajo se presupuesta por escrito antes de empezar. Sin permanencia: te das de baja cuando quieras avisando con 30 días.</p><p style="margin-top:16px"><a class="btn btn-prim" href="index.html#planes">Ver planes y precios <svg class="ico"><use href="#i-arrow"/></svg></a></p></div>
   </div>
 </section>
 
@@ -203,20 +200,12 @@
     <div class="faq">
       <details><summary>¿Los vecinos tienen que instalar una aplicación?</summary><p>No. Escanean el QR del portal con la cámara del móvil y el aviso se rellena desde el navegador, sin instalar nada ni crear una cuenta.</p></details>
       <details><summary>¿Cómo sabe el vecino si su avería está en marcha?</summary><p>Al enviar el aviso recibe un código de seguimiento. Con él puede consultar en qué estado está, sin necesidad de llamar.</p></details>
-      <details><summary>¿Y si el vecino prefiere llamar o escribir?</summary><p>También se puede avisar por teléfono o por WhatsApp (<span data-cfg="TELEFONO">610 150 591</span>). El aviso queda registrado igual.</p></details>
+      <details><summary>¿Y si el vecino prefiere llamar o escribir?</summary><p>También se puede avisar por teléfono o por WhatsApp (<span data-cfg="TELEFONO">605 455 659</span>). El aviso queda registrado igual.</p></details>
       <details><summary>¿Se puede cerrar una incidencia sin justificarla?</summary><p>No. Una incidencia solo se cierra con la foto del trabajo terminado y la factura adjuntas, para que el expediente llegue completo a la junta.</p></details>
       <details><summary>¿Trabajáis con varias comunidades del mismo administrador?</summary><p>Sí: un único contacto para toda la cartera y un tablero donde se ven los avisos de cada comunidad.</p></details>
       <details><summary>¿Qué zona cubrís?</summary><p>Atendemos comunidades en <span data-cfg="ZONA">Málaga y alrededores</span>. Si la tuya está en el entorno, escríbenos y lo vemos.</p></details>
       <details><summary>¿Se puede probar antes?</summary><p>Sí. La demo recoge un aviso de principio a fin con datos de ejemplo: <a href="incidencias/">entra en la demo</a>. Para ponerlo en tu comunidad, cuéntanos cómo es y lo preparamos.</p></details>
     </div>
-  </div>
-</section>
-
-<!-- 11 · OPINIÓN -->
-<section class="seccion gris">
-  <div class="contenedor">
-    <div class="cab-sec"><span class="etiqueta">Quién lo usa</span><h2>Comunidades que ya trabajan así.</h2></div>
-    <blockquote class="testimonio"><p><span class="ph">[TESTIMONIO PENDIENTE: se incluirá la opinión de una comunidad o administración real, con su permiso]</span></p></blockquote>
   </div>
 </section>
 
@@ -232,8 +221,8 @@
       </ul>
     </div>
     <div class="p-cta-botones">
-      <a class="btn btn-wa" data-cfg-href="wa" href="index.html#presupuesto"><svg class="ico"><use href="#i-chat"/></svg><span>Escribir por WhatsApp<small data-cfg="WHATSAPP">610 150 591</small></span></a>
-      <a class="btn btn-tel" data-cfg-href="tel" href="index.html#presupuesto"><svg class="ico"><use href="#i-phone"/></svg><span>Llamar<small data-cfg="TELEFONO">610 150 591</small></span></a>
+      <a class="btn btn-wa" data-cfg-href="wa" href="index.html#presupuesto"><svg class="ico"><use href="#i-chat"/></svg><span>Escribir por WhatsApp<small data-cfg="WHATSAPP">605 455 659</small></span></a>
+      <a class="btn btn-tel" data-cfg-href="tel" href="index.html#presupuesto"><svg class="ico"><use href="#i-phone"/></svg><span>Llamar<small data-cfg="TELEFONO">605 455 659</small></span></a>
       <a class="btn btn-borde" href="index.html#presupuesto">Pedir presupuesto</a>
       <a class="btn btn-borde" href="incidencias/">Probar la demo</a>
     </div>
@@ -249,19 +238,21 @@
         <p style="margin-top:14px;max-width:330px">Mantenimiento y arreglo de fincas y comunidades de propietarios en <span data-cfg="ZONA">Málaga y alrededores</span>.</p>
       </div>
       <div><h4>Contacto</h4><ul>
-        <li><a data-cfg-href="tel" href="index.html#presupuesto" data-cfg="TELEFONO">610 150 591</a></li>
-        <li><a data-cfg-href="mail" href="index.html#presupuesto" data-cfg="EMAIL">[EMAIL]</a></li>
-        <li data-cfg="DIRECCION">[DIRECCIÓN]</li>
+        <li><a data-cfg-href="tel" href="index.html#presupuesto" data-cfg="TELEFONO">605 455 659</a></li>
+        <li><a data-cfg-href="mail" href="index.html#presupuesto" data-cfg="EMAIL">info@hdmantenimiento.com</a></li>
+        <li data-cfg="DIRECCION">Calle Ali 8.2, bajo derecha</li>
+        <li data-cfg="HORARIO">Avisos de lunes a viernes de 8:00 a 20:00 — el QR recoge avisos las 24 h. Trabajos de 8:00 a 18:00.</li>
+        <li data-cfg="URGENCIAS">Urgencias: sábados de 9:00 a 14:00, y 24 h solo en Premium. Salida fuera de horario: 80 € en Básico y Estándar, incluida en Premium.</li>
         <li><a data-cfg-instagram href="#" target="_blank" rel="noopener">Instagram</a></li>
       </ul></div>
       <div><h4>La web</h4><ul>
-        <li><a href="index.html#servicios">Servicios</a></li><li><a href="index.html#administradores">Administradores (2×1)</a></li><li><a href="index.html#vecinos">Presidentes y vecinos</a></li><li><a href="propietarios.html">Servicio para propietarios</a></li><li><a href="incidencias/">Demo de incidencias</a></li>
+        <li><a href="index.html#servicios">Servicios</a></li><li><a href="index.html#planes">Planes</a></li><li><a href="index.html#vecinos">Presidentes y vecinos</a></li><li><a href="propietarios.html">Servicio para propietarios</a></li><li><a href="incidencias/">Demo de incidencias</a></li>
       </ul></div>
       <div><h4>Legal</h4><ul>
         <li><a href="aviso-legal.html">Aviso legal</a></li><li><a href="privacidad.html">Política de privacidad</a></li><li><a href="cookies.html">Cookies</a></li>
       </ul></div>
     </div>
-    <div class="pie-legal"><span>© <span id="anio">2026</span> <span data-empresa>HD</span> · <span data-cfg="TITULAR" class="ph">[TITULAR / RAZÓN SOCIAL]</span> · <span data-cfg="NIF" class="ph">[NIF/CIF]</span></span><span>Maqueta de diseño</span></div>
+    <div class="pie-legal"><span>© <span id="anio">2026</span> HD Mantenimiento · <span data-cfg="TITULAR">Hernán Durruty</span> · NIF <span data-cfg="NIF">Z3295333J</span></span><span>hdmantenimiento.com</span></div>
   </div>
 </footer>
 

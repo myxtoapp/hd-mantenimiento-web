@@ -1,43 +1,38 @@
 /* ==========================================================================
-   CONFIGURACIÓN DE LA MAQUETA  ·  único archivo que hay que rellenar
+   CONFIGURACIÓN DE LA WEB  ·  datos de contacto y datos legales en un solo sitio
    --------------------------------------------------------------------------
-   Todo lo que empieza por "[" es un dato PENDIENTE y se ve resaltado en la web.
-   Cuando pongas el dato real (sin corchetes), desaparece el resaltado solo.
-   Solo el nombre de la empresa está decidido por ahora: «HD».
+   Lo que pongas aquí se rellena solo en toda la web (portada, pie, páginas
+   legales, botones de llamar y de WhatsApp, cartel QR de la demo).
    ========================================================================== */
 window.HD_CONFIG = {
   NOMBRE_EMPRESA: 'HD',
 
   /* Contacto y zona */
-  ZONA:       'Málaga y alrededores',   // zona de servicio (confirmada)
-  TELEFONO:   '610 150 591',            // Hernán Durruty (tel:+34610150591)
-  WHATSAPP:   '34610150591',            // https://wa.me/34610150591. Con prefijo, solo cifras
-  WHATSAPP_VISIBLE: '610 150 591',     // cómo se muestra el número de WhatsApp en la web
-  EMAIL:      '[EMAIL]',
-  DIRECCION:  '[DIRECCIÓN]',
-  HORARIO:    '[HORARIO DE OFICINA]',
-  URGENCIAS:  '[URGENCIAS: confirmar si existe el servicio, teléfono y horario]',
+  ZONA:       'Málaga y alrededores',
+  TELEFONO:   '605 455 659',            // tel:+34605455659
+  WHATSAPP:   '34605455659',            // https://wa.me/34605455659 (con prefijo, solo cifras)
+  WHATSAPP_VISIBLE: '605 455 659',      // cómo se muestra el número de WhatsApp en la web
+  EMAIL:      'info@hdmantenimiento.com',
+  DIRECCION:  'Calle Ali 8.2, bajo derecha',
+  HORARIO:    'Avisos de lunes a viernes de 8:00 a 20:00 — el QR recoge avisos las 24 h. Trabajos de 8:00 a 18:00.',
+  URGENCIAS:  'Urgencias: sábados de 9:00 a 14:00, y 24 h solo en Premium. Salida fuera de horario: 80 € en Básico y Estándar, incluida en Premium.',
   INSTAGRAM:  '',                       // opcional: URL completa. Vacío = no se muestra
 
-  /* Datos legales (aviso legal y privacidad) */
-  TITULAR:    '[TITULAR / RAZÓN SOCIAL]',
-  NIF:        '[NIF/CIF]',
-  REGISTRO:   '[DATOS REGISTRALES, si procede]',
+  /* Datos legales (aviso legal, privacidad, cookies y pie) */
+  TITULAR:    'Hernán Durruty',
+  NIF:        'Z3295333J',
 
-  /* Dirección pública del sitio (para los códigos QR). Vacío o [..] = se usa la dirección local */
-  URL_SITIO:  '[URL DEL SITIO]',
+  /* Dirección pública del sitio (para los códigos QR de la demo) */
+  URL_SITIO:  'https://hdmantenimiento.com',
 
-  /* Zona de cobertura: municipios (lista confirmada por el dueño) */
+  /* Zona de cobertura: municipios */
   MUNICIPIOS: [
     'Málaga', 'Torremolinos', 'Benalmádena', 'Rincón de la Victoria',
     'Alhaurín de la Torre', 'Alhaurín el Grande', 'Cártama', 'Almogía',
     'Casabermeja', 'Totalán', 'Mijas', 'Fuengirola'
   ],
 
-  /* Condiciones de la oferta 2×1 para administradores */
-  CONDICIONES_2X1: '[CONDICIONES DE LA OFERTA 2×1: pendientes de definir]',
-
-  /* Plazos de respuesta (no se prometen hasta que se definan) */
-  PLAZO_RESPUESTA:   '[PLAZO DE RESPUESTA]',
-  PLAZO_PRESUPUESTO: '[PLAZO DE PRESUPUESTO]'
+  /* Plazos */
+  PLAZO_RESPUESTA:   '24–48 h laborables según plan',
+  PLAZO_PRESUPUESTO: '48 h tras la visita'
 };

@@ -5,13 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HD · Mantenimiento y arreglo de fincas y comunidades en Málaga y alrededores</title>
 <meta name="description" content="Mantenimiento y arreglos para comunidades de propietarios y administradores de fincas. Un único interlocutor, presupuesto por escrito y parte con fotos de cada trabajo.">
-<meta name="robots" content="noindex,nofollow">
 <link rel="preload" href="fonts/Sora.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/estilo.css">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><meta name="theme-color" content="#12263F">
 </head>
 <body>
-<div class="banda-maqueta"><b>Maqueta de diseño.</b> <span class="largo">Los datos <span class="ph">[entre corchetes]</span> están pendientes de rellenar en <code>js/config.js</code>. </span>Página de prueba, no es la web definitiva.</div>
-
 <header class="cabecera">
   <div class="contenedor cab-fila">
     <a class="logo" href="#inicio" aria-label="Inicio">
@@ -20,7 +17,7 @@
     <button class="menu-btn" aria-expanded="false" aria-label="Abrir menú"><svg class="ico"><use href="#i-menu"/></svg></button>
     <nav class="nav" aria-label="Principal">
       <a href="#servicios">Servicios</a>
-      <a href="#administradores">Administradores</a>
+      <a href="#planes">Planes</a>
       <a href="#vecinos">Vecinos</a>
       <a href="propietarios.html">Propietarios</a>
       <a href="#como-trabajamos">Cómo trabajamos</a>
@@ -44,8 +41,8 @@
       <p class="hero-zona"><svg class="ico"><use href="#i-pin"/></svg> Comunidades y fincas en <b data-cfg="ZONA">Málaga y alrededores</b></p>
       <p class="sub">Fontanería, electricidad, cerrajería, albañilería y pintura en zonas comunes. Una sola llamada o un WhatsApp, presupuesto por escrito, parte con fotos y factura a nombre de la comunidad.</p>
       <div class="hero-botones">
-        <a class="btn btn-wa" data-cfg-href="wa" href="#presupuesto"><svg class="ico"><use href="#i-chat"/></svg><span>Escribir por WhatsApp<small data-cfg="WHATSAPP">610 150 591</small></span></a>
-        <a class="btn btn-tel" data-cfg-href="tel" href="#presupuesto"><svg class="ico"><use href="#i-phone"/></svg><span>Llamar ahora<small data-cfg="TELEFONO">610 150 591</small></span></a>
+        <a class="btn btn-wa" data-cfg-href="wa" href="#presupuesto"><svg class="ico"><use href="#i-chat"/></svg><span>Escribir por WhatsApp<small data-cfg="WHATSAPP">605 455 659</small></span></a>
+        <a class="btn btn-tel" data-cfg-href="tel" href="#presupuesto"><svg class="ico"><use href="#i-phone"/></svg><span>Llamar ahora<small data-cfg="TELEFONO">605 455 659</small></span></a>
       </div>
       <ul class="hero-puntos">
         <li><svg class="ico"><use href="#i-check"/></svg>Presupuesto antes de empezar</li>
@@ -85,38 +82,79 @@
       <article class="tarjeta"><div class="icono"><svg class="ico"><use href="#i-brush"/></svg></div><h3>Pintura de comunidades</h3><p>Portales, escaleras y garajes: pintura y acabados con el mínimo de molestias para los vecinos.</p></article>
       <article class="tarjeta"><div class="icono"><svg class="ico"><use href="#i-roof"/></svg></div><h3>Cubiertas y terrazas</h3><p>Revisión y reparación de cubiertas, terrazas comunitarias y canalones.</p></article>
     </div>
-    <p class="nota-servicios"><svg class="ico"><use href="#i-wrench"/></svg><span>¿Un arreglo que no está en la lista? Cuéntanoslo en el formulario: las pequeñas obras y reparaciones de la comunidad también se piden aquí. <span class="ph">[CONFIRMAR LISTA DE OFICIOS]</span></span></p>
+    <p class="nota-servicios"><svg class="ico"><use href="#i-wrench"/></svg><span>¿Un arreglo que no está en la lista? Cuéntanoslo en el formulario: las pequeñas obras y reparaciones de la comunidad también se piden aquí.</span></p>
   </div>
 </section>
 
-<!-- ADMINISTRADORES · 2x1 -->
-<section class="seccion admin" id="administradores">
-  <div class="contenedor admin-grid">
-    <div>
-      <span class="sello-2x1"><b>2×1</b> Solo para administradores de fincas</span>
-      <h2>Tu mantenimiento, con una herramienta de incidencias incluida.</h2>
-      <p>Si nos encargas el mantenimiento de tus comunidades, te damos <b>gratis</b> <b data-empresa>HD</b> Incidencias: nuestra herramienta para recoger los avisos de los vecinos y seguir cada avería hasta el cierre.</p>
-      <ul class="lista-check">
-        <li><svg class="ico"><use href="#i-qr"/></svg><span><b>Un QR en cada portal.</b> El vecino lo escanea, cuenta la avería con una foto y listo: sin app ni registro.</span></li>
-        <li><svg class="ico"><use href="#i-list"/></svg><span><b>Todas tus comunidades en un tablero</b>, por estado: recibida, visita, presupuesto, en curso y cerrada.</span></li>
-        <li><svg class="ico"><use href="#i-eye"/></svg><span><b>Código de seguimiento</b> para que el vecino vea en qué punto está su aviso sin llamarte.</span></li>
-        <li><svg class="ico"><use href="#i-shield"/></svg><span><b>No se cierra sin foto y sin factura.</b> Llegas a la junta con el expediente completo.</span></li>
+<!-- PLANES -->
+<section class="seccion gris planes" id="planes">
+  <div class="contenedor">
+    <div class="cab-sec"><span class="etiqueta">Planes de mantenimiento</span><h2>Elige el plan de mantenimiento de tu comunidad.</h2><p>Se paga por vivienda y por mes. <b>Todos los precios son sin IVA.</b></p></div>
+
+    <div class="planes-franja">
+      <svg class="ico"><use href="#i-qr"/></svg>
+      <p><b>La app de avisos por QR va incluida en todos los planes.</b> Otras empresas la cobran aparte: con HD Mantenimiento no pagas nada más. <a href="incidencias/">Ver la demo</a></p>
+    </div>
+
+    <div class="planes-grid">
+      <article class="plan">
+        <h3>Básico</h3>
+        <p class="plan-app"><svg class="ico"><use href="#i-check"/></svg>App HD Incidencias incluida, sin coste extra</p>
+        <p class="plan-precio"><b>1,25 €</b><span>/vivienda al mes<small>Sin IVA · mínimo por comunidad: 25 €</small></span></p>
+        <ul class="plan-lista">
+          <li><svg class="ico"><use href="#i-check"/></svg>Visita preventiva cada 3 meses</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Respuesta en 48 h laborables</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Informe anual para la junta</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Hora de oficial a 30 €</li>
+        </ul>
+        <a class="btn btn-borde-azul" href="#presupuesto" data-motivo="Quiero un plan de mantenimiento" data-plan="Básico">Quiero el plan Básico</a>
+      </article>
+
+      <article class="plan plan-dest">
+        <span class="plan-cinta">El más elegido</span>
+        <h3>Estándar</h3>
+        <p class="plan-app"><svg class="ico"><use href="#i-check"/></svg>App HD Incidencias incluida, sin coste extra</p>
+        <p class="plan-precio"><b>2,50 €</b><span>/vivienda al mes<small>Sin IVA · mínimo por comunidad: 50 €</small></span></p>
+        <ul class="plan-lista">
+          <li><svg class="ico"><use href="#i-check"/></svg>Visita mensual</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>1 h de mano de obra incluida al mes</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Respuesta en 24 h laborables</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Informe trimestral</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Hora de oficial a 27 €</li>
+        </ul>
+        <a class="btn btn-prim" href="#presupuesto" data-motivo="Quiero un plan de mantenimiento" data-plan="Estándar">Quiero el plan Estándar</a>
+      </article>
+
+      <article class="plan">
+        <h3>Premium</h3>
+        <p class="plan-app"><svg class="ico"><use href="#i-check"/></svg>App HD Incidencias incluida, sin coste extra</p>
+        <p class="plan-precio"><b>4 €</b><span>/vivienda al mes<small>Sin IVA · mínimo por comunidad: 100 €</small></span></p>
+        <ul class="plan-lista">
+          <li><svg class="ico"><use href="#i-check"/></svg>Visita cada 15 días</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>3 h de mano de obra incluidas al mes</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Urgencias incluidas, también 24 h</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Informe mensual</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Hora de oficial a 27 €</li>
+        </ul>
+        <a class="btn btn-borde-azul" href="#presupuesto" data-motivo="Quiero un plan de mantenimiento" data-plan="Premium">Quiero el plan Premium</a>
+      </article>
+    </div>
+
+    <div class="planes-comun">
+      <h3>En los tres planes</h3>
+      <ul>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Garaje:</b> +0,40 €/plaza</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Desplazamiento</b> a cualquier aviso incluido</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Sin permanencia:</b> baja cuando quieras avisando con 30 días</span></li>
       </ul>
-      <div class="admin-botones">
-        <a class="btn btn-prim" href="incidencias/">Probar la demo <svg class="ico"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-borde" href="#presupuesto">Quiero el 2×1</a>
-      </div>
-      <p class="condiciones"><span data-cfg="CONDICIONES_2X1" class="ph">[CONDICIONES DE LA OFERTA 2×1: pendientes de definir]</span></p>
     </div>
-    <div class="mock-panel" aria-hidden="true">
-      <div class="mock-top"><span><b data-empresa>HD</b> Incidencias</span><span class="eje">Ejemplo</span></div>
-      <div class="mock-cols">
-        <div class="mock-col"><h5>Recibida</h5><div class="mock-card u"><b>Fuga en garaje</b>Comunidad Ejemplo A</div><div class="mock-card"><b>Luz del portal</b>Residencial Ejemplo B</div></div>
-        <div class="mock-col"><h5>Presupuesto</h5><div class="mock-card"><b>Humedad en 3.º</b>Comunidad Ejemplo A</div></div>
-        <div class="mock-col"><h5>Cerrada</h5><div class="mock-card c"><b>Puerta del portal</b>Edificio Ejemplo C</div></div>
-      </div>
-      <div class="mock-pie"><svg class="ico"><use href="#i-check"/></svg>Cierre con foto del trabajo y factura adjunta</div>
+
+    <div class="planes-urg">
+      <svg class="ico"><use href="#i-bolt"/></svg>
+      <div><h3>Urgencias</h3><p data-cfg="URGENCIAS">Urgencias: sábados de 9:00 a 14:00, y 24 h solo en Premium. Salida fuera de horario: 80 € en Básico y Estándar, incluida en Premium.</p></div>
     </div>
+
+    <p class="planes-nota">No incluye ascensor, limpieza, jardinería, piscina, desinsectación ni inspecciones oficiales. El material se cobra aparte.</p>
   </div>
 </section>
 
@@ -165,9 +203,9 @@
   <div class="contenedor">
     <div class="cab-sec"><span class="etiqueta">Cómo trabajamos</span><h2>De la primera llamada a la factura, paso a paso.</h2><p>Un proceso claro, con constancia por escrito de cada paso.</p></div>
     <ol class="pasos">
-      <li class="paso"><span class="num"><svg class="ico"><use href="#i-chat"/></svg></span><h3>1. Aviso</h3><p>Nos cuentas la incidencia por WhatsApp, teléfono, formulario o QR.</p><span class="plazo">Respuesta: <span class="ph" data-cfg="PLAZO_RESPUESTA">[PLAZO DE RESPUESTA]</span></span></li>
+      <li class="paso"><span class="num"><svg class="ico"><use href="#i-chat"/></svg></span><h3>1. Aviso</h3><p>Nos cuentas la incidencia por WhatsApp, teléfono, formulario o QR.</p><span class="plazo">Respuesta: <span data-cfg="PLAZO_RESPUESTA">24–48 h laborables según plan</span></span></li>
       <li class="paso"><span class="num"><svg class="ico"><use href="#i-eye"/></svg></span><h3>2. Visita</h3><p>Vamos a la finca, valoramos el trabajo en las zonas comunes y hacemos fotos.</p></li>
-      <li class="paso"><span class="num"><svg class="ico"><use href="#i-file"/></svg></span><h3>3. Presupuesto</h3><p>Presupuesto por escrito. Nada se ejecuta sin que la comunidad lo acepte.</p><span class="plazo">Plazo: <span class="ph" data-cfg="PLAZO_PRESUPUESTO">[PLAZO DE PRESUPUESTO]</span></span></li>
+      <li class="paso"><span class="num"><svg class="ico"><use href="#i-file"/></svg></span><h3>3. Presupuesto</h3><p>Presupuesto por escrito. Nada se ejecuta sin que la comunidad lo acepte.</p><span class="plazo">Plazo: <span data-cfg="PLAZO_PRESUPUESTO">48 h tras la visita</span></span></li>
       <li class="paso"><span class="num"><svg class="ico"><use href="#i-camera"/></svg></span><h3>4. Parte con fotos</h3><p>Hacemos el trabajo y enviamos un parte con fotos del resultado.</p></li>
       <li class="paso"><span class="num"><svg class="ico"><use href="#i-shield"/></svg></span><h3>5. Factura a la comunidad</h3><p>Factura a nombre de la comunidad, con el trabajo desglosado.</p></li>
     </ol>
@@ -194,36 +232,17 @@
   </div>
 </section>
 
-<!-- TRABAJOS -->
-<section class="seccion gris" id="trabajos">
-  <div class="contenedor">
-    <div class="cab-sec"><span class="etiqueta">Trabajos realizados</span><h2>Aquí irán nuestros trabajos reales.</h2><p>Cuando haya fotos de obras terminadas (con permiso de la comunidad), se mostrarán aquí con su antes y su después. De momento son ilustraciones de ejemplo.</p></div>
-    <div class="rejilla c2 c3">
-      <article class="trabajo"><div class="ilus"><span class="etq">Ejemplo · foto pendiente</span>
-        <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#dbe7f2"/><rect x="40" y="30" width="110" height="170" fill="#9fb8d1"/><rect x="150" y="70" width="130" height="130" fill="#b8cde0"/><g fill="#eef4fa"><rect x="58" y="50" width="24" height="30"/><rect x="104" y="50" width="24" height="30"/><rect x="58" y="100" width="24" height="30"/><rect x="104" y="100" width="24" height="30"/><rect x="172" y="92" width="22" height="28"/><rect x="214" y="92" width="22" height="28"/></g><path d="M40 30h110" stroke="#12263F" stroke-width="5"/><rect x="40" y="150" width="110" height="50" fill="#D4984C" opacity=".25"/></svg></div>
-        <div class="cuerpo"><h3>[Tipo de trabajo]</h3><p>[Descripción breve del trabajo realizado y el tipo de comunidad]</p><div class="antes-despues"><span>Antes</span><span>Después</span></div></div></article>
-      <article class="trabajo"><div class="ilus"><span class="etq">Ejemplo · foto pendiente</span>
-        <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#e3ecf3"/><rect y="150" width="320" height="50" fill="#c3d2e0"/><rect x="110" y="40" width="100" height="110" rx="4" fill="#1d3d5e"/><rect x="122" y="52" width="36" height="98" fill="#cfe3f5" opacity=".5"/><rect x="162" y="52" width="36" height="98" fill="#cfe3f5" opacity=".3"/><circle cx="150" cy="104" r="3" fill="#D4984C"/><rect x="100" y="34" width="120" height="10" rx="3" fill="#12263F"/></svg></div>
-        <div class="cuerpo"><h3>[Tipo de trabajo]</h3><p>[Descripción breve del trabajo realizado y el tipo de comunidad]</p><div class="antes-despues"><span>Antes</span><span>Después</span></div></div></article>
-      <article class="trabajo"><div class="ilus"><span class="etq">Ejemplo · foto pendiente</span>
-        <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#dfe9f1"/><path d="M0 120h110v-30h40v60h60v-40h110" fill="none" stroke="#1d3d5e" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><circle cx="130" cy="90" r="9" fill="#D4984C"/><path d="M130 100v26" stroke="#D4984C" stroke-width="4" stroke-dasharray="3 5"/></svg></div>
-        <div class="cuerpo"><h3>[Tipo de trabajo]</h3><p>[Descripción breve del trabajo realizado y el tipo de comunidad]</p><div class="antes-despues"><span>Antes</span><span>Después</span></div></div></article>
-    </div>
-  </div>
-</section>
-
 <!-- FAQ -->
 <section class="seccion" id="faq">
   <div class="contenedor">
     <div class="cab-sec"><span class="etiqueta">Preguntas frecuentes</span><h2>Lo que suelen preguntarnos.</h2></div>
     <div class="faq">
-      <details><summary>¿Cómo aviso de una avería en la comunidad?</summary><p>Por WhatsApp, por teléfono, con el formulario de esta web o, si tu administrador ha contratado <b data-empresa>HD</b> Incidencias, escaneando el QR del portal y adjuntando una foto.</p></details>
+      <details><summary>¿Cómo aviso de una avería en la comunidad?</summary><p>Por WhatsApp, por teléfono, con el formulario de esta web o, si tu comunidad tiene el QR en el portal, escaneándolo y adjuntando una foto.</p></details>
       <details><summary>¿Hay presupuesto antes de empezar?</summary><p>Sí. Ningún trabajo se ejecuta sin un presupuesto por escrito aceptado por la comunidad o su administrador.</p></details>
       <details><summary>¿Quién paga y a nombre de quién va la factura?</summary><p>La factura va a nombre de la comunidad de propietarios, con el trabajo desglosado, para que el administrador pueda presentarla en junta.</p></details>
       <details><summary>¿Podéis trabajar con varias comunidades del mismo administrador?</summary><p>Sí: un único contacto para todas las comunidades de la cartera, con el historial de cada edificio.</p></details>
-      <details><summary>¿Qué es el 2×1 para administradores?</summary><p>Los administradores que nos encargan el mantenimiento de sus comunidades reciben gratis nuestra herramienta de incidencias. <span class="ph" data-cfg="CONDICIONES_2X1">[CONDICIONES DE LA OFERTA 2×1: pendientes de definir]</span></p></details>
       <details><summary>¿Los vecinos tienen que instalar una app?</summary><p>No. Escanean el QR del portal con la cámara del móvil y rellenan el aviso desde el navegador.</p></details>
-      <details><summary>¿Atendéis urgencias?</summary><p><span class="ph" data-cfg="URGENCIAS">[URGENCIAS: confirmar si existe el servicio, teléfono y horario]</span></p></details>
+      <details><summary>¿Atendéis urgencias?</summary><p data-cfg="URGENCIAS">Urgencias: sábados de 9:00 a 14:00, y 24 h solo en Premium. Salida fuera de horario: 80 € en Básico y Estándar, incluida en Premium.</p></details>
     </div>
   </div>
 </section>
@@ -234,16 +253,17 @@
     <div>
       <span class="etiqueta">Pedir presupuesto</span>
       <h2>Cuéntanos qué necesita tu comunidad.</h2>
-      <p style="color:var(--suave);font-size:1.08rem">Rellena el formulario y te responderemos con una propuesta por escrito. También puedes escribirnos directamente.</p>
+      <p style="color:var(--suave);font-size:1.08rem">Rellena el formulario y te contestamos en menos de 24 h laborables. También puedes escribirnos directamente.</p>
       <ul class="contacto-lista">
-        <li><svg class="ico"><use href="#i-chat"/></svg><span><a data-cfg-href="wa" href="#presupuesto" data-cfg="WHATSAPP">610 150 591</a><small>WhatsApp</small></span></li>
-        <li><svg class="ico"><use href="#i-phone"/></svg><span><a data-cfg-href="tel" href="#presupuesto" data-cfg="TELEFONO">610 150 591</a><small>Teléfono</small></span></li>
-        <li><svg class="ico"><use href="#i-mail"/></svg><span><a data-cfg-href="mail" href="#presupuesto" data-cfg="EMAIL">[EMAIL]</a><small>Correo</small></span></li>
-        <li><svg class="ico"><use href="#i-pin"/></svg><span><span data-cfg="DIRECCION">[DIRECCIÓN]</span><small data-cfg="HORARIO">[HORARIO DE OFICINA]</small></span></li>
+        <li><svg class="ico"><use href="#i-chat"/></svg><span><a data-cfg-href="wa" href="#presupuesto" data-cfg="WHATSAPP">605 455 659</a><small>WhatsApp</small></span></li>
+        <li><svg class="ico"><use href="#i-phone"/></svg><span><a data-cfg-href="tel" href="#presupuesto" data-cfg="TELEFONO">605 455 659</a><small>Teléfono</small></span></li>
+        <li><svg class="ico"><use href="#i-mail"/></svg><span><a data-cfg-href="mail" href="#presupuesto" data-cfg="EMAIL">info@hdmantenimiento.com</a><small>Correo</small></span></li>
+        <li><svg class="ico"><use href="#i-pin"/></svg><span><span data-cfg="DIRECCION">Calle Ali 8.2, bajo derecha</span><small>Dirección</small></span></li>
+        <li><svg class="ico"><use href="#i-clock"/></svg><span><span data-cfg="HORARIO">Avisos de lunes a viernes de 8:00 a 20:00 — el QR recoge avisos las 24 h. Trabajos de 8:00 a 18:00.</span><small>Horario</small></span></li>
+        <li><svg class="ico"><use href="#i-bolt"/></svg><span><span data-cfg="URGENCIAS">Urgencias: sábados de 9:00 a 14:00, y 24 h solo en Premium. Salida fuera de horario: 80 € en Básico y Estándar, incluida en Premium.</span><small>Urgencias · <a href="#planes">ver planes</a></small></span></li>
       </ul>
     </div>
     <form class="form" id="form-presupuesto" novalidate>
-      <div class="aviso-form"><b>Maqueta:</b> este formulario aún no está conectado. No se envía ni se guarda nada.</div>
       <div class="fila-2">
         <div class="campo"><label for="f-nombre">Nombre <i>*</i></label><input id="f-nombre" name="nombre" autocomplete="name" required><div class="msg-error">Indica tu nombre.</div></div>
         <div class="campo"><label for="f-rol">Eres… <i>*</i></label><select id="f-rol" name="rol" required><option value="">Elige una opción</option><option>Administrador de fincas</option><option>Presidente de la comunidad</option><option>Vecino / propietario</option><option>Otro</option></select><div class="msg-error">Elige una opción.</div></div>
@@ -252,16 +272,22 @@
         <div class="campo"><label for="f-tel">Teléfono <i>*</i></label><input id="f-tel" name="telefono" type="tel" autocomplete="tel" required><div class="msg-error">Indica un teléfono de contacto.</div></div>
         <div class="campo"><label for="f-email">Correo</label><input id="f-email" name="email" type="email" autocomplete="email"><div class="msg-error">Revisa el correo.</div></div>
       </div>
+      <div class="campo"><label for="f-motivo">Motivo de la consulta <i>*</i></label><select id="f-motivo" name="motivo" required><option value="">Elige un motivo</option><option>Quiero un plan de mantenimiento</option><option>Pedir presupuesto de una obra</option><option>Otra consulta</option></select><div class="msg-error">Elige un motivo.</div><p class="plan-elegido" id="plan-elegido" hidden></p><input type="hidden" id="f-plan" name="plan"></div>
       <div class="fila-2">
         <div class="campo"><label for="f-com">Comunidad / dirección</label><input id="f-com" name="comunidad"></div>
         <div class="campo"><label for="f-mun">Municipio</label><input id="f-mun" name="municipio"></div>
       </div>
-      <div class="campo"><label for="f-tipo">¿Qué necesitas?</label><select id="f-tipo" name="tipo"><option value="">Elige un oficio</option><option>Fontanería y desatascos</option><option>Electricidad de zonas comunes</option><option>Cerrajería</option><option>Albañilería y humedades</option><option>Pintura</option><option>Cubiertas y terrazas</option><option>Mantenimiento de varias comunidades</option><option>Quiero el 2×1 (administradores)</option><option>Otro</option></select></div>
-      <div class="campo"><label for="f-msg">Cuéntanos el problema <i>*</i></label><textarea id="f-msg" name="mensaje" required placeholder="Qué ha pasado, dónde (portal, planta, garaje…) y desde cuándo."></textarea><div class="msg-error">Cuéntanos brevemente qué necesitas.</div></div>
-      <label class="check"><input type="checkbox" id="f-ok" required><span>He leído la <a href="privacidad.html">política de privacidad</a> y acepto que usen mis datos para responder a mi solicitud.</span></label>
+      <div class="fila-2">
+        <div class="campo"><label for="f-viv">Número de viviendas</label><input id="f-viv" name="viviendas" type="number" min="1" step="1" inputmode="numeric"><div class="msg-error">Indica un número de viviendas válido (1 o más).</div></div>
+        <div class="campo"><label for="f-tipo">Oficio (si es un arreglo)</label><select id="f-tipo" name="tipo"><option value="">Elige un oficio</option><option>Fontanería y desatascos</option><option>Electricidad de zonas comunes</option><option>Cerrajería</option><option>Albañilería y humedades</option><option>Pintura</option><option>Cubiertas y terrazas</option><option>Mantenimiento de varias comunidades</option><option>Otro</option></select></div>
+      </div>
+      <div class="campo"><label for="f-msg">Mensaje <i>*</i></label><textarea id="f-msg" name="mensaje" required placeholder="Cuéntanos qué necesita tu comunidad: qué ha pasado, dónde (portal, planta, garaje…) y desde cuándo."></textarea><div class="msg-error">Cuéntanos brevemente qué necesitas.</div></div>
+      <div class="honey" aria-hidden="true"><label>No rellenar este campo <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+      <label class="check"><input type="checkbox" id="f-ok" required><span>He leído la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y acepto que usen mis datos para responder a mi solicitud. <i style="color:var(--peligro);font-style:normal">*</i></span></label>
       <div class="campo error-check" style="margin:0"><div class="msg-error" id="err-ok" style="display:none;margin:-8px 0 12px">Tienes que aceptar la política de privacidad.</div></div>
-      <button class="btn btn-prim" type="submit" style="width:100%">Pedir presupuesto <svg class="ico"><use href="#i-arrow"/></svg></button>
-      <div class="exito" id="exito" role="status" aria-live="polite"><b>Formulario válido (simulación).</b> En la versión publicada, aquí llegaría la solicitud. Esto es lo que se habría enviado:<pre id="exito-datos"></pre></div>
+      <button class="btn btn-prim" type="submit" style="width:100%">Enviar <svg class="ico"><use href="#i-arrow"/></svg></button>
+      <div class="exito" id="exito" role="status" aria-live="polite"><b>Recibido, te contestamos en menos de 24 h laborables</b></div>
+      <div class="error-envio" id="error-envio" role="alert"><b>No hemos podido enviar el mensaje.</b> Llámanos o escríbenos por WhatsApp al <a data-cfg-href="tel" data-cfg="TELEFONO" href="tel:+34605455659">605 455 659</a>, o escribe a <a data-cfg-href="mail" data-cfg="EMAIL" href="mailto:info@hdmantenimiento.com">info@hdmantenimiento.com</a>.</div>
     </form>
   </div>
 </section>
@@ -275,19 +301,21 @@
         <p style="margin-top:14px;max-width:330px">Mantenimiento y arreglo de fincas y comunidades de propietarios en <span data-cfg="ZONA">Málaga y alrededores</span>.</p>
       </div>
       <div><h4>Contacto</h4><ul>
-        <li><a data-cfg-href="tel" href="#presupuesto" data-cfg="TELEFONO">610 150 591</a></li>
-        <li><a data-cfg-href="mail" href="#presupuesto" data-cfg="EMAIL">[EMAIL]</a></li>
-        <li data-cfg="DIRECCION">[DIRECCIÓN]</li>
+        <li><a data-cfg-href="tel" href="#presupuesto" data-cfg="TELEFONO">605 455 659</a></li>
+        <li><a data-cfg-href="mail" href="#presupuesto" data-cfg="EMAIL">info@hdmantenimiento.com</a></li>
+        <li data-cfg="DIRECCION">Calle Ali 8.2, bajo derecha</li>
+        <li data-cfg="HORARIO">Avisos de lunes a viernes de 8:00 a 20:00 — el QR recoge avisos las 24 h. Trabajos de 8:00 a 18:00.</li>
+        <li data-cfg="URGENCIAS">Urgencias: sábados de 9:00 a 14:00, y 24 h solo en Premium. Salida fuera de horario: 80 € en Básico y Estándar, incluida en Premium.</li>
         <li><a data-cfg-instagram href="#" target="_blank" rel="noopener">Instagram</a></li>
       </ul></div>
       <div><h4>La web</h4><ul>
-        <li><a href="#servicios">Servicios</a></li><li><a href="#administradores">Administradores (2×1)</a></li><li><a href="#vecinos">Presidentes y vecinos</a></li><li><a href="propietarios.html">Servicio para propietarios</a></li><li><a href="incidencias/">Demo de incidencias</a></li>
+        <li><a href="#servicios">Servicios</a></li><li><a href="#planes">Planes</a></li><li><a href="#vecinos">Presidentes y vecinos</a></li><li><a href="propietarios.html">Servicio para propietarios</a></li><li><a href="incidencias/">Demo de incidencias</a></li>
       </ul></div>
       <div><h4>Legal</h4><ul>
         <li><a href="aviso-legal.html">Aviso legal</a></li><li><a href="privacidad.html">Política de privacidad</a></li><li><a href="cookies.html">Cookies</a></li>
       </ul></div>
     </div>
-    <div class="pie-legal"><span>© <span id="anio">2026</span> <span data-empresa>HD</span> · <span data-cfg="TITULAR" class="ph">[TITULAR / RAZÓN SOCIAL]</span> · <span data-cfg="NIF" class="ph">[NIF/CIF]</span></span><span>Maqueta de diseño</span></div>
+    <div class="pie-legal"><span>© <span id="anio">2026</span> HD Mantenimiento · <span data-cfg="TITULAR">Hernán Durruty</span> · NIF <span data-cfg="NIF">Z3295333J</span></span><span>hdmantenimiento.com</span></div>
   </div>
 </footer>
 
