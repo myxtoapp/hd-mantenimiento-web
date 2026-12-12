@@ -46,9 +46,62 @@
     };
   }
 
+  /* Ejemplos añadidos después de la primera versión de la demo.
+     Se añaden también a navegadores que ya tenían datos guardados, sin duplicar ni tocar los avisos existentes. */
+  function ejemplosExtra() {
+    function iso(d) { return new Date(d).toISOString(); }
+    return [
+      {
+        claveEjemplo: 'sifon-mesada', codigo: 'INC-2026-0008', comunidadId: 'ejemplo-a', portal: 'Portal 1', tipo: 'Fontanería / fuga',
+        titulo: 'Cambio de sifón bajo mesada',
+        descripcion: 'Ejemplo: sifón bajo la mesada (fregadero) de la zona común deteriorado y con pérdida de agua. Sustituido por uno nuevo.',
+        urgente: false, contacto: '', origen: 'administrador',
+        fotoAviso: null, fotoTrabajo: 'ejemplos/cambio-sifon-bajo-mesada.jpg', estado: 'cerrada',
+        creada: iso('2026-12-08T09:15:00'),
+        historial: [
+          { estado: 'recibida', fecha: iso('2026-12-08T09:15:00'), nota: 'Trabajo registrado por el administrador.' },
+          { estado: 'en_curso', fecha: iso('2026-12-09T10:00:00'), nota: 'Cambio de sifón en marcha.' },
+          { estado: 'cerrada', fecha: iso('2026-12-10T12:30:00'), nota: 'Trabajo terminado, con foto y factura HD-2026-0142.' }
+        ],
+        factura: { nombre: 'factura-ejemplo-cambio-sifon.pdf', url: 'ejemplos/factura-ejemplo-cambio-sifon.pdf', numero: 'HD-2026-0142', fecha: iso('2026-12-10T12:30:00') },
+        ejemplo: true
+      },
+      {
+        claveEjemplo: 'fuga-vecino', codigo: 'INC-2026-0009', comunidadId: 'ejemplo-b', portal: 'Bloque A', tipo: 'Fontanería / fuga',
+        titulo: 'Fuga de agua, urgente',
+        descripcion: 'Ejemplo: el vecino avisa de una fuga de agua en la rosca superior del sifón bajo el lavabo del aseo común (marcada en la foto).',
+        urgente: true, contacto: '', origen: 'vecino',
+        fotoAviso: 'ejemplos/averia-vecino-ejemplo.jpg', fotoTrabajo: null, factura: null, estado: 'recibida',
+        creada: iso('2026-12-12T08:40:00'),
+        historial: [{ estado: 'recibida', fecha: iso('2026-12-12T08:40:00'), nota: 'Aviso subido por un vecino mediante el QR. Pendiente de revisión por el administrador.' }],
+        ejemplo: true
+      }
+    ];
+  }
+  function anadirEjemplosExtra(db) {
+    if (!db || !Array.isArray(db.incidencias)) return false;
+    var cambio = false;
+    function usado(c) { return db.incidencias.some(function (i) { return i && i.codigo === c; }); }
+    function maxNum() { var m = 0; db.incidencias.forEach(function (i) { var x = /^INC-\d{4}-(\d+)$/.exec(i && i.codigo || ''); if (x) m = Math.max(m, parseInt(x[1], 10)); }); return m; }
+    ejemplosExtra().forEach(function (n) {
+      var existe = db.incidencias.some(function (i) { return i && (i.claveEjemplo === n.claveEjemplo || (i.codigo === n.codigo && i.titulo === n.titulo)); });
+      if (existe) return;
+      /* Si el código ya lo usa un aviso creado en este navegador, se le da el siguiente libre para no pisarlo. */
+      if (usado(n.codigo)) {
+        var k = Math.max(db.contador || 0, maxNum()) + 1;
+        while (usado('INC-2026-' + ('000' + k).slice(-4))) k++;
+        n = JSON.parse(JSON.stringify(n)); n.codigo = 'INC-2026-' + ('000' + k).slice(-4);
+      }
+      db.incidencias.push(n); cambio = true;
+      var num = parseInt(String(n.codigo).slice(-4), 10);
+      if (!(db.contador >= num)) { db.contador = num; cambio = true; }
+    });
+    return cambio;
+  }
+
   function cargar() {
-    try { var r = localStorage.getItem(KEY); if (r) return JSON.parse(r); } catch (e) {}
-    var s = semilla(); guardar(s); return s;
+    try { var r = localStorage.getItem(KEY); if (r) { var d = JSON.parse(r); if (anadirEjemplosExtra(d)) guardar(d); return d; } } catch (e) {}
+    var s = semilla(); anadirEjemplosExtra(s); guardar(s); return s;
   }
   function guardar(db) { try { localStorage.setItem(KEY, JSON.stringify(db)); return true; } catch (e) { alert('No hay espacio en el navegador para guardar más fotos de la demo. Pulsa «Reiniciar datos de ejemplo».'); return false; } }
   function reiniciar() { try { localStorage.removeItem(KEY); } catch (e) {} return cargar(); }
@@ -98,5 +151,5 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function baseSitio() { var C = (window.HD && HD.config) || {}; if (C.URL_SITIO && C.URL_SITIO.charAt(0) !== '[') return C.URL_SITIO.replace(/\/$/, '') + '/incidencias/'; return location.origin + location.pathname.replace(/\/[^\/]*$/, '/'); }
 
-  g.HDINC = { ESTADOS: ESTADOS, TIPOS: TIPOS, cargar: cargar, guardar: guardar, reiniciar: reiniciar, comunidad: comunidad, buscar: buscar, estadoNombre: estadoNombre, crear: crear, cambiarEstado: cambiarEstado, adjuntar: adjuntar, faltaParaCerrar: faltaParaCerrar, reducirImagen: reducirImagen, fecha: fecha, relativa: relativa, esc: esc, baseSitio: baseSitio };
+  g.HDINC = { ejemplosExtra: ejemplosExtra, ESTADOS: ESTADOS, TIPOS: TIPOS, cargar: cargar, guardar: guardar, reiniciar: reiniciar, comunidad: comunidad, buscar: buscar, estadoNombre: estadoNombre, crear: crear, cambiarEstado: cambiarEstado, adjuntar: adjuntar, faltaParaCerrar: faltaParaCerrar, reducirImagen: reducirImagen, fecha: fecha, relativa: relativa, esc: esc, baseSitio: baseSitio };
 })(window);

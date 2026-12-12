@@ -165,3 +165,23 @@ body.inc{background:var(--fondo);min-height:100vh}
   .cartel-layout{display:block}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* Ejemplos destacados del panel: título, origen, foto visible y enlace a la factura */
+.badge.origen{margin-top:5px}
+.badge.origen.vecino{background:var(--azul);color:#fff}
+.badge.origen.admin{background:#FBF1E3;color:#8C5D22;box-shadow:inset 0 0 0 1.5px var(--dorado)}
+.origenes{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.origenes .badge{margin-top:5px}
+.tarj-inc .origenes{margin-bottom:2px}
+.tarj-inc .tipo-inc,.cajon .tipo-inc{display:inline-block;font-size:.78rem;font-weight:700;color:var(--suave)}
+.cajon .origenes{margin-top:6px}
+.cajon .origenes .tipo-inc{margin-right:4px}
+.tarj-foto{display:block;width:100%;height:150px;object-fit:cover;object-position:center;border-radius:8px;border:1px solid var(--linea);margin:8px 0 7px;background:var(--fondo)}
+.tarj-caja{position:relative;margin-bottom:9px}
+.tarj-caja .tarj-inc{margin-bottom:0}
+.tarj-caja.con-factura .tarj-inc{padding-bottom:50px}
+.tarj-factura{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:#fff;background:var(--azul);border:2px solid var(--dorado);border-radius:999px;padding:6px 12px;text-decoration:none;line-height:1.1}
+.tarj-factura:hover,.tarj-factura:focus-visible{background:var(--azul-2);color:#fff}
+.tarj-factura .ico{width:15px;height:15px;stroke:var(--dorado)}
+.tarj-caja>.tarj-factura{position:absolute;left:12px;bottom:11px}
+.tarj-factura.en-detalle{margin-top:7px}
