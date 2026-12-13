@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es" data-titulo="Demo · {EMPRESA} Incidencias (demo)">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Demo · HD Incidencias (demo)</title><link rel="stylesheet" href="../css/estilo.css"><link rel="stylesheet" href="../css/incidencias.css"><link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png"><meta name="theme-color" content="#12263F">
+<link rel="stylesheet" href="../css/chatbot.css">
 </head>
 <body class="inc" data-pagina="inicio">
 <main class="contenedor pagina">
@@ -28,4 +29,6 @@
 </main>
 <script src="../js/config.js"></script><script src="../js/iconos.js"></script><script src="../js/comun.js"></script><script src="../js/qr.js"></script><script src="js/almacen.js"></script><script src="js/ui.js"></script>
 <script>document.getElementById("reiniciar").addEventListener("click",function(){HDINC.reiniciar();var m=document.getElementById("msg-reinicio");m.classList.add("visible");setTimeout(function(){m.classList.remove("visible")},2500)})</script>
+<script src="../js/chatbot-engine.js" defer></script>
+<script src="../js/chatbot-ui.js" defer></script>
 </body></html>

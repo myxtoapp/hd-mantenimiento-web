@@ -31,3 +31,10 @@ Banner en todas las páginas (inyectado desde `js/comun.js`), con «Aceptar» y 
 
 ## Identidad
 Paleta #12263F (azul marino) / #D4984C (dorado; #8C5D22 para texto sobre claro) / #FBF1E3 y #F8EBD7 (tintes cálidos) / #5B6B7F / #EDF1F5. Sora + Inter autoalojadas en `fonts/`. Logos en `img/`, vídeo del hero en `media/`.
+
+## Asistente web (chat)
+Chat flotante en todas las páginas públicas y en `incidencias/index.html` (no en aviso, seguimiento, panel ni cartel de la demo).
+- `js/chatbot-engine.js` … motor sin DOM ni red (también se carga en Node). Base de conocimiento copiada de esta web y de `whatsapp-bot/data/hd-catalogo.json`: si cambian precios o servicios, cámbialos también aquí (la prueba 3 avisa si no coinciden).
+- `js/chatbot-ui.js` + `css/chatbot.css` … interfaz. Guarda la conversación en sessionStorage (clave `hd_asistente_v1`).
+- Envío de solicitudes con FormSubmit (`https://formsubmit.co/ajax/info@hdmantenimiento.com`, igual que el formulario) y botón «Enviar resumen por WhatsApp» (wa.me/34605455659).
+- Pruebas: `node --test tests/chatbot.test.mjs`
