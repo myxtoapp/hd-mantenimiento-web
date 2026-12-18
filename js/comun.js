@@ -2,8 +2,8 @@
 (function () {
   var C = window.HD_CONFIG || {};
   var script = document.currentScript;
-  // ruta base de la web (funciona igual desde / y desde /incidencias/)
-  var BASE = script && script.src ? script.src.replace(/js\/comun\.js(\?.*)?$/, '') : '';
+  // ruta base de la web (funciona igual desde / y desde /incidencias/, con comun.js o comun.min.js)
+  var BASE = script && script.src ? script.src.replace(/js\/comun(?:\.min)?\.js(\?.*)?$/, '') : '';
 
   function digits(v) { return String(v || '').replace(/[^\d]/g, ''); }
   function hasVal(v) { return typeof v === 'string' ? v.trim() !== '' : !!v; }
@@ -31,17 +31,27 @@
     });
     // instagram opcional
     document.querySelectorAll('[data-cfg-instagram]').forEach(function (a) {
-      if (C.INSTAGRAM) a.setAttribute('href', C.INSTAGRAM); else a.hidden = true;
+      if (C.INSTAGRAM) { a.setAttribute('href', C.INSTAGRAM); a.hidden = false; } else a.hidden = true;
     });
-    // municipios
+    // municipios (conserva enlaces SEO si ya existen en el HTML, o los genera desde MUNICIPIOS_URLS)
+    var urls = C.MUNICIPIOS_URLS || {};
     document.querySelectorAll('[data-cfg-municipios]').forEach(function (ul) {
+      if (ul.children.length > 0) return;
       ul.innerHTML = '';
       (C.MUNICIPIOS || []).forEach(function (m) {
-        var li = document.createElement('li'); li.textContent = m;
+        var li = document.createElement('li');
+        if (urls[m]) {
+          var a = document.createElement('a');
+          a.href = BASE + urls[m];
+          a.textContent = m;
+          li.appendChild(a);
+        } else {
+          li.textContent = m;
+        }
         ul.appendChild(li);
       });
     });
-    // título
+    // título (solo si la página declara data-titulo explícitamente)
     var t = document.documentElement.getAttribute('data-titulo');
     if (t) document.title = t.replace('{EMPRESA}', C.NOMBRE_EMPRESA).replace('{ZONA}', C.ZONA);
     document.querySelectorAll('[data-empresa]').forEach(function (el) { el.textContent = C.NOMBRE_EMPRESA; });
@@ -63,13 +73,13 @@
     window.addEventListener('scroll', sombra, { passive: true }); sombra();
   }
 
-  // Pie legal mínimo en las páginas que no tienen pie completo (legales y demo)
+  // Pie legal mínimo en las páginas que no tienen pie completo (demo)
   function pieLegal() {
     if (document.querySelector('.pie')) return;
     var f = document.createElement('footer');
     f.className = 'pie-min';
-    f.innerHTML = '<div class="contenedor"><span>© ' + new Date().getFullYear() + ' HD Mantenimiento · ' + (C.TITULAR || '') + '</span>' +
-      '<nav aria-label="Legal"><a href="' + BASE + 'aviso-legal.html">Aviso legal</a><a href="' + BASE + 'privacidad.html">Política de privacidad</a><a href="' + BASE + 'cookies.html">Cookies</a></nav></div>';
+    f.innerHTML = '<div class="contenedor"><span>© ' + new Date().getFullYear() + ' HD Mantenimiento · ' + (C.DIRECCION || '') + ' · <a href="' + (hrefFor('tel') || '#') + '">' + (C.TELEFONO || '') + '</a></span>' +
+      '<nav aria-label="Legal"><a href="' + BASE + 'index.html">Inicio</a><a href="' + BASE + 'aviso-legal.html">Aviso legal</a><a href="' + BASE + 'privacidad.html">Política de privacidad</a><a href="' + BASE + 'cookies.html">Cookies</a></nav></div>';
     document.body.appendChild(f);
   }
 

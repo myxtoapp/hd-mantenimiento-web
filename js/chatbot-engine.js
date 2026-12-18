@@ -21,7 +21,7 @@
       telefonoIntl: '+34605455659',
       whatsapp: '34605455659',
       email: 'info@hdmantenimiento.com',
-      direccion: 'Calle Ali 8.2, bajo derecha',
+      direccion: 'Calle Aly 8, bajo derecha',
       web: 'hdmantenimiento.com'
     },
     horario: {
@@ -91,8 +91,73 @@
   };
 
   var ENDPOINT = 'https://formsubmit.co/ajax/info@hdmantenimiento.com';
+  var API = { ENDPOINT: ENDPOINT };
   var ROLES = ['Administrador de fincas', 'Presidente de la comunidad', 'Vecino / propietario', 'Otro'];
   var PLAN_LABEL = 'Plan de mantenimiento';
+
+  /* ======================= CONFIGURACIÓN EDITABLE (panel de administración) ======================= */
+  var KB_BASE = JSON.parse(JSON.stringify(KB));
+  var RUTA_INCIDENCIAS = 'incidencias/';
+  function configPorDefecto() {
+    var servicios = {}; KB_BASE.servicios.forEach(function (s) { servicios[s.id] = s.descripcion; });
+    return {
+      version: 1,
+      respuestas: {
+        bienvenida: '¡Hola! Soy el asistente virtual de **HD Mantenimiento**. Te ayudo con el mantenimiento y los arreglos de tu comunidad en Málaga y alrededores: planes y precios, una cuota orientativa al momento, urgencias, el aviso de averías por QR o tu solicitud de presupuesto.',
+        saludoConNombre: 'Hola {nombre}, ¿cómo estás? ¿En qué puedo ayudarte?',
+        saludoSinNombre: '¡Hola! ¿Cómo estás? ¿En qué puedo ayudarte?',
+        tuteo: true,
+        fallback: 'No estoy seguro de haberte entendido. Puedo ayudarte con los **planes y la cuota** de tu comunidad, **arreglos** (fontanería, electricidad, cerrajería, albañilería, pintura, cubiertas), **urgencias**, el **aviso de averías por QR** o tu **solicitud de presupuesto**.',
+        servicios: servicios,
+        faqs: JSON.parse(JSON.stringify(KB_BASE.faqs))
+      },
+      flujos: {
+        urgencias: { activo: true, telefono: '605 455 659', mensajeWhatsApp: '*URGENTE* · Aviso desde la web hdmantenimiento.com', texto: KB_BASE.urgencias.texto },
+        incidencias: { activo: true, texto: 'Con **HD Incidencias**, los vecinos avisan de una avería sin instalar nada: escanean el **QR del portal** con la cámara del móvil, cuentan qué pasa con una foto y reciben un **código de seguimiento** para ver el estado (recibida, visita, presupuesto, en curso o cerrada) sin llamar.', url: 'incidencias/' },
+        presupuesto: { activo: true, pedirRol: true, pedirMunicipio: true, emailFormSubmit: 'info@hdmantenimiento.com', whatsapp: '34605455659' }
+      },
+      calculadora: {
+        planes: KB_BASE.planes.map(function (p) { return { id: p.id, nombre: p.nombre, precioVivienda: p.precio_vivienda_mes_eur, minimo: p.minimo_comunidad_eur }; }),
+        garajePlaza: KB_BASE.condiciones.garaje_eur_plaza_mes,
+        etiquetaIva: 'sin IVA'
+      },
+      llm: { activo: true, timeoutMs: 6000 }
+    };
+  }
+  var CFG = configPorDefecto();
+  function IVA() { return CFG.calculadora.etiquetaIva || 'sin IVA'; }
+  function fusionar(base, extra) {
+    if (extra === undefined || extra === null) return base;
+    if (Array.isArray(base)) {
+      if (!Array.isArray(extra)) return base;
+      return base.map(function (b, i) { var x = b && b.id ? extra.filter(function (y) { return y && y.id === b.id; })[0] : extra[i]; return fusionar(b, x); });
+    }
+    if (base && typeof base === 'object') {
+      if (!extra || typeof extra !== 'object') return base;
+      var o = {}; for (var k in base) o[k] = fusionar(base[k], extra[k]); return o;
+    }
+    if (typeof base === 'number') { var nnum = Number(extra); return typeof extra !== 'boolean' && extra !== '' && isFinite(nnum) && nnum >= 0 ? nnum : base; }
+    if (typeof base === 'boolean') return typeof extra === 'boolean' ? extra : base;
+    if (typeof base === 'string') return typeof extra === 'string' && extra.trim() ? extra.slice(0, 8000) : base;
+    return base;
+  }
+  /** Aplica la configuración pública (GET /api/config). null o {} → valores por defecto. */
+  function aplicarConfig(cfg) {
+    CFG = fusionar(configPorDefecto(), cfg || {});
+    var limpio = JSON.parse(JSON.stringify(KB_BASE));
+    Object.keys(limpio).forEach(function (k) { KB[k] = limpio[k]; });
+    CFG.calculadora.planes.forEach(function (p) { KB.planes.forEach(function (kp) { if (kp.id === p.id) { kp.precio_vivienda_mes_eur = p.precioVivienda; kp.minimo_comunidad_eur = p.minimo; } }); });
+    KB.condiciones.garaje_eur_plaza_mes = CFG.calculadora.garajePlaza;
+    KB.servicios.forEach(function (s) { if (CFG.respuestas.servicios[s.id]) s.descripcion = CFG.respuestas.servicios[s.id]; });
+    Object.keys(CFG.respuestas.faqs).forEach(function (k) { KB.faqs[k] = CFG.respuestas.faqs[k]; });
+    KB.urgencias.texto = CFG.flujos.urgencias.texto;
+    KB.empresa.whatsapp = String(CFG.flujos.presupuesto.whatsapp).replace(/\D/g, '') || KB_BASE.empresa.whatsapp;
+    RUTA_INCIDENCIAS = CFG.flujos.incidencias.url || 'incidencias/';
+    API.ENDPOINT = 'https://formsubmit.co/ajax/' + (/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(CFG.flujos.presupuesto.emailFormSubmit) ? CFG.flujos.presupuesto.emailFormSubmit : KB_BASE.empresa.email);
+    return configActual();
+  }
+  function configActual() { return JSON.parse(JSON.stringify(CFG)); }
+  function urlTelUrg() { var d = String(CFG.flujos.urgencias.telefono).replace(/\D/g, ''); if (d.length === 9) d = '34' + d; return 'tel:+' + d; }
 
   /* ============================ TEXTO ============================ */
   function sinAcentos(s) { return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
@@ -110,7 +175,7 @@
     return prev[b.length];
   }
   // palabras corrientes que se parecen a claves y no deben activarlas por «error de tecleo»
-  var NO_FUZZY = ['previo', 'previa', 'plazo', 'plazos', 'postal', 'forma', 'formas', 'cuanto', 'cuanta', 'puerta', 'puertas', 'pintas', 'presente', 'premio', 'precioso', 'plantas', 'planta', 'urgel', 'fugaz', 'garantia', 'servicial'];
+  var NO_FUZZY = ['cuando', 'cuantos', 'cuantas', 'previo', 'previa', 'plazo', 'plazos', 'postal', 'forma', 'formas', 'cuanto', 'cuanta', 'puerta', 'puertas', 'pintas', 'presente', 'premio', 'precioso', 'plantas', 'planta', 'urgel', 'fugaz', 'garantia', 'servicial'];
   function tokenCoincide(tok, clave) {
     if (tok.indexOf(clave) === 0) return true;
     if (clave.length < 5 || tok.length < 4 || NO_FUZZY.indexOf(tok) >= 0) return false;
@@ -186,7 +251,7 @@
   function numeroValido(v, min) { v = Number(v); return Number.isInteger(v) && v >= min && v < 5000 ? v : null; }
   function extraerViviendas(texto) {
     var n = norm(texto);
-    var m = n.match(/(\d{1,4})\s*(?:viviendas?|pisos?|vecinos|propietarios|apartamentos|casas|puertas|hogares|unidades)/) || n.match(/(?:viviendas|pisos|vecinos)\s*(?:son|hay|somos|tenemos|de)?\s*(\d{1,4})/);
+    var m = n.match(/(\d{1,4})\s*(?:viviendas?|pisos?|vecinos|propietarios|apartamentos|casas|puertas|hogares|unidades|familias)/) || n.match(/(?:bloque|edificio|comunidad|finca)\s+(?:de|con)\s+(?:unos\s+|unas\s+)?(\d{1,4})(?!\s*(?:plazas?|garajes?|plantas?|portales?|anos))/) || n.match(/(?:viviendas|pisos|vecinos)\s*(?:son|hay|somos|tenemos|de)?\s*(\d{1,4})/);
     return m ? numeroValido(m[1], 1) : null;
   }
   function extraerGarajes(texto) {
@@ -195,7 +260,7 @@
     var m = n.match(/(\d{1,4})\s*(?:plazas?|garajes?|aparcamientos?|cocheras?|parkings?)/) || n.match(/(?:garaje|parking|cochera|aparcamiento)\s*(?:de|con|tiene|tenemos)?\s*(\d{1,4})/);
     return m ? numeroValido(m[1], 0) : null;
   }
-  var EMERG = ['urgente', 'urgentemente', 'emergencia', 'inund', 'reventad', 'reventa', 'cortocircuito', 'chispas', 'sale mucha agua', 'se sale el agua', 'sale agua', 'chorro', 'salta el agua', 'sin luz en todo', 'sin luz en el edificio', 'sin agua en todo', 'ahora mismo', 'cuanto antes', 'lo antes posible', 'muy grave'];
+  var EMERG = ['urgente', 'urgentemente', 'emergencia', 'inund', 'reventad', 'reventa', 'cortocircuito', 'chispas', 'sale mucha agua', 'se sale el agua', 'sale agua', 'chorro', 'salta el agua', 'sin luz en todo', 'sin luz en el edificio', 'sin agua en todo', 'ahora mismo', 'cuanto antes', 'lo antes posible', 'muy grave', 'se nos sale', 'se esta saliendo', 'esta saliendo el agua', 'esta saliendo agua', 'saliendo el agua', 'saliendo agua', 'sale el agua', 'sale a chorros', 'agua por todos lados', 'agua por todas partes', 'cae agua', 'chorrea', 'tuberia rota', 'se ha roto la tuberia', 'se ha reventado', 'olor a quemado', 'huele a quemado', 'saltan chispas', 'nos inundamos', 'socorro', 'es grave', 'esto es una emergencia'];
   function esUrgente(texto) { return contiene(norm(texto), EMERG); }
 
   /** Extrae todo lo útil de un texto libre. */
@@ -211,7 +276,7 @@
   /* ============================ INTENCIONES ============================ */
   var PAL_SERV = {
     fontaneria: ['fontaner', 'fuga', 'tuberia', 'cañeria', 'caneria', 'desatasc', 'atasc', 'atranc', 'grifo', 'bajante', 'arqueta', 'sifon', 'cisterna', 'agua', 'desague', 'alcantarill', 'saneamiento', 'goteo'],
-    electricidad: ['electric', 'luz', 'luces', 'bombilla', 'cuadro electrico', 'portero', 'telefonillo', 'timbre', 'enchufe', 'iluminacion', 'apagon', 'fluorescente', 'automatico', 'diferencial', 'plafon', 'farola'],
+    electricidad: ['electric', 'luz', 'luces', 'fundid', 'sin luz', 'no hay luz', 'interruptor', 'bombilla', 'cuadro electrico', 'portero', 'telefonillo', 'timbre', 'enchufe', 'iluminacion', 'apagon', 'fluorescente', 'automatico', 'diferencial', 'plafon', 'farola'],
     cerrajeria: ['cerraj', 'cerradur', 'llave', 'buzon', 'buzones', 'puerta del portal', 'puerta de garaje', 'puerta del garaje', 'candado', 'bombin', 'cerrojo'],
     albanileria: ['albanil', 'humedad', 'fisura', 'grieta', 'fachada', 'patio', 'desconch', 'moho', 'filtracion', 'azulejo', 'baldosa', 'solería', 'soleria', 'enlucido'],
     pintura: ['pintur', 'pintar', 'pintado'],
@@ -248,13 +313,13 @@
     saludo: ['hola', 'buenas', 'buenos dias', 'buenas tardes', 'buenas noches', 'hey', 'ey', 'saludos', 'que tal', 'holi', 'hello', 'buen dia'],
     gracias: ['gracias', 'muchas gracias', 'genial', 'perfecto gracias', 'vale gracias', 'mil gracias'],
     adios: ['adios', 'hasta luego', 'chao', 'chau', 'nos vemos', 'hasta pronto'],
-    humano: ['hablar con', 'persona', 'humano', 'hernan', 'que me llame', 'que me llamen', 'llamadme', 'llamame', 'responsable', 'agente', 'atencion personal'],
+    humano: ['hablar con', 'persona', 'humano', 'hernan', 'que me llame', 'que me llamen', 'llamadme', 'llamame', 'responsable', 'agente', 'atencion personal', 'me pasas con', 'pasame con', 'alguien real', 'alguien de verdad'],
     contacto: ['telefono', 'llamar', 'correo', 'email', 'mail', 'direccion', 'oficina', 'donde estais', 'contacto', 'contactar', 'whatsapp', 'whats', 'wasap', 'guasap'],
-    calc: ['calcul', 'calculadora', 'cuota', 'estimacion', 'orientativ', 'cuanto nos saldria', 'cuanto me saldria', 'cuanto saldria', 'cuanto pagariamos', 'cuanto pagaria', 'simul'],
-    planes: ['plan', 'planes', 'tarifa', 'precio', 'cuanto cuesta', 'cuanto cobrais', 'cuanto vale', 'cuanto es', 'basico', 'estandar', 'premium', 'mantenimiento de la comunidad', 'mantenimiento de mi comunidad', 'mantenimiento mensual', 'mensualidad', 'abono', 'iguala', 'coste', 'cuesta'],
+    calc: ['calcul', 'calculadora', 'cuota', 'estimacion', 'orientativ', 'cuanto nos saldria', 'cuanto me saldria', 'cuanto saldria', 'cuanto pagariamos', 'cuanto pagaria', 'simul', 'cuanto tendriamos que pagar', 'que nos costaria', 'cuanto nos costaria', 'cuanto costaria', 'cuanto sale al mes', 'cuanto al mes', 'por vecino al mes', 'cuanto nos sale', 'cuanto me sale'],
+    planes: ['plan', 'planes', 'que me cobrais', 'que cobrais', 'tarifa', 'precio', 'cuanto cuesta', 'cuanto cobrais', 'cuanto vale', 'cuanto es', 'basico', 'estandar', 'premium', 'mantenimiento de la comunidad', 'mantenimiento de mi comunidad', 'mantenimiento mensual', 'mensualidad', 'abono', 'iguala', 'coste', 'cuesta'],
     precio: ['precio', 'cuanto', 'cuesta', 'tarifa', 'coste', 'vale', 'cobrais', 'presupuesto aproximado'],
-    presupuesto: ['presupuesto', 'contratar', 'solicitar', 'solicitud', 'me interesa', 'nos interesa', 'formulario', 'apuntarnos', 'quiero el plan', 'cotizacion'],
-    incidencias: ['incidencia', 'qr', 'codigo de seguimiento', 'seguimiento', 'avisar de', 'dar un aviso', 'dar aviso', 'reportar', 'notificar', 'app', 'aplicacion', 'tablero', 'panel', 'hd incidencias', 'demo'],
+    presupuesto: ['presupuesto', 'contratar', 'solicitar', 'solicitud', 'me interesa', 'nos interesa', 'formulario', 'apuntarnos', 'quiero el plan', 'cotizacion', 'que vengais', 'que venga alguien', 'venir a ver', 'pasar a ver', 'echar un vistazo', 'mandar a alguien', 'mandeis a alguien'],
+    incidencias: ['incidencia', 'qr', 'codigo de seguimiento', 'seguimiento', 'avisar de', 'dar un aviso', 'dar aviso', 'dar parte', 'como aviso', 'como avisan', 'como pueden avisar', 'como podemos avisar', 'escanear', 'reportar', 'notificar', 'app', 'aplicacion', 'tablero', 'panel', 'hd incidencias', 'demo'],
     zona: ['zona', 'zonas', 'municipio', 'municipios', 'cubris', 'cobertura', 'trabajais en', 'llegais', 'donde trabajais', 'hasta donde', 'venis a', 'vais a', 'alrededores', 'localidad'],
     particular: ['mi casa', 'mi piso', 'mi vivienda', 'mi apartamento', 'mi chalet', 'mi local', 'mi negocio', 'mi bar', 'mi tienda', 'particular', 'en casa', 'mi cocina', 'mi bano', 'mi oficina', 'unifamiliar'],
     servicios: ['servicio', 'servicios', 'que haceis', 'oficios', 'a que os dedicais', 'que trabajos', 'que ofreceis'],
@@ -312,7 +377,7 @@
     });
   }
   function textoCuotas(calc) {
-    return calcularCuotas(calc.viviendas, calc.garajes).map(function (f) { return f.plan + ' ' + f.totalTexto; }).join(' · ') + ' al mes (sin IVA)';
+    return calcularCuotas(calc.viviendas, calc.garajes).map(function (f) { return f.plan + ' ' + f.totalTexto; }).join(' · ') + ' al mes (' + IVA() + ')';
   }
   function descCalc(calc) {
     return calc.viviendas + (calc.viviendas === 1 ? ' vivienda' : ' viviendas') + (calc.garajes ? ' y ' + calc.garajes + (calc.garajes === 1 ? ' plaza' : ' plazas') + ' de garaje' : '');
@@ -328,7 +393,8 @@
   /** Resuelve un destino lógico de la web a una URL correcta desde cualquier página. ctx: { raiz: URL de la raíz del sitio acabada en «/», enPortada: bool } */
   function resolverEnlace(destino, ctx) {
     ctx = ctx || {};
-    var ruta = RUTAS[destino] || destino;
+    var ruta = destino === 'incidencias' ? RUTA_INCIDENCIAS : (RUTAS[destino] || destino);
+    if (/^https?:\/\//.test(ruta)) return ruta;
     if (ctx.enPortada && ruta.indexOf('index.html#') === 0) return ruta.slice('index.html'.length);
     return (ctx.raiz || '') + ruta;
   }
@@ -355,7 +421,7 @@
     if (tipo === 'calculo' && calc) {
       return 'Hola, vengo de la web hdmantenimiento.com. He calculado la cuota orientativa para una comunidad de ' + descCalc(calc) + ': ' + textoCuotas(calc) + '. ¿Me preparáis un presupuesto?';
     }
-    var cab = tipo === 'urgencia' ? '*URGENTE* · Aviso desde la web hdmantenimiento.com' : 'Hola, vengo de la web hdmantenimiento.com. *Solicitud de presupuesto*';
+    var cab = tipo === 'urgencia' ? CFG.flujos.urgencias.mensajeWhatsApp : 'Hola, vengo de la web hdmantenimiento.com. *Solicitud de presupuesto*';
     var lineas = camposSolicitud(d, calc).map(function (kv) { return '• ' + kv[0] + ': ' + kv[1]; });
     return cab + (lineas.length ? '\n' + lineas.join('\n') : '');
   }
@@ -396,7 +462,7 @@
     cancelar: { etiqueta: 'Cancelar', accion: 'cancelar' },
     seguir: { etiqueta: 'Seguir con mi solicitud', accion: 'continuar' }
   };
-  function chipsInicio() { return [CH.calc, CH.planes, CH.urg, CH.pres, CH.serv, CH.inc, CH.zona]; }
+  function chipsInicio() { return [CH.calc, CH.planes, CFG.flujos.urgencias.activo ? CH.urg : CH.contacto, CFG.flujos.presupuesto.activo ? CH.pres : null, CH.serv, CFG.flujos.incidencias.activo ? CH.inc : null, CH.zona].filter(Boolean); }
 
   /* ============================ RESPUESTAS ============================ */
   function T(out, texto) { out.msgs.push({ tipo: 'texto', texto: texto }); }
@@ -408,22 +474,22 @@
   };
 
   function rSaludo(e, out) {
-    T(out, '¡Hola! Soy el asistente virtual de **HD Mantenimiento**. Te ayudo con el mantenimiento y los arreglos de tu comunidad en ' + KB.cobertura.zona + ': planes y precios, una cuota orientativa al momento, urgencias, el aviso de averías por QR o tu solicitud de presupuesto.');
-    T(out, '¿Qué necesitas?');
+    T(out, CFG.respuestas.bienvenida);
+    T(out, e.datos && e.datos.nombre ? 'Hola ' + e.datos.nombre + ', ¿qué necesitas?' : '¿Qué necesitas?');
     out.chips = chipsInicio();
   }
 
   function rPlanes(e, out, planId) {
     var p = planId ? KB.planes.filter(function (x) { return x.id === planId; })[0] : null;
-    if (p) T(out, 'Plan **' + p.nombre + '**: ' + euros(p.precio_vivienda_mes_eur, !Number.isInteger(p.precio_vivienda_mes_eur)) + ' por vivienda al mes, **sin IVA** (mínimo por comunidad: ' + euros(p.minimo_comunidad_eur) + '). Incluye: ' + p.incluye.join(', ').toLowerCase().replace('hora de oficial', 'hora de oficial') + '. Aquí lo tienes junto a los otros dos:');
-    else T(out, 'Tenemos tres planes de mantenimiento para comunidades. Se paga por vivienda y por mes, y **todos los precios son sin IVA**.');
+    if (p) T(out, 'Plan **' + p.nombre + '**: ' + euros(p.precio_vivienda_mes_eur, !Number.isInteger(p.precio_vivienda_mes_eur)) + ' por vivienda al mes, **' + IVA() + '** (mínimo por comunidad: ' + euros(p.minimo_comunidad_eur) + '). Incluye: ' + p.incluye.join(', ').toLowerCase().replace('hora de oficial', 'hora de oficial') + '. Aquí lo tienes junto a los otros dos:');
+    else T(out, 'Tenemos tres planes de mantenimiento para comunidades. Se paga por vivienda y por mes, y **todos los precios son ' + IVA() + '**.');
     out.msgs.push({
-      tipo: 'planes',
+      tipo: 'planes', iva: IVA(),
       planes: KB.planes.map(function (x) {
         return { id: x.id, nombre: x.nombre, precio: euros(x.precio_vivienda_mes_eur, !Number.isInteger(x.precio_vivienda_mes_eur)), minimo: euros(x.minimo_comunidad_eur), incluye: x.incluye.slice(), destacado: x.destacado || '', elegido: !!(p && p.id === x.id) };
       }),
-      comun: ['Garaje: +0,40 €/plaza al mes', 'Desplazamiento a cualquier aviso incluido', 'Sin permanencia: baja avisando con 30 días', 'App HD Incidencias (avisos por QR) incluida, sin coste extra'],
-      nota: 'Precios por vivienda y mes, sin IVA. ' + KB.condiciones.no_incluye + ' ' + KB.condiciones.material
+      comun: ['Garaje: +' + euros(KB.condiciones.garaje_eur_plaza_mes, true) + '/plaza al mes', 'Desplazamiento a cualquier aviso incluido', 'Sin permanencia: baja avisando con 30 días', 'App HD Incidencias (avisos por QR) incluida, sin coste extra'],
+      nota: 'Precios por vivienda y mes, ' + IVA() + '. ' + KB.condiciones.no_incluye + ' ' + KB.condiciones.material
     });
     T(out, '¿Te calculo la cuota de tu comunidad? Dime cuántas viviendas tiene (y plazas de garaje, si hay). Por ejemplo: «32 viviendas y 20 plazas».');
     e.esperando = 'calc_viv';
@@ -436,17 +502,17 @@
     out.chips = [{ etiqueta: '12 viviendas', texto: '12 viviendas' }, { etiqueta: '24 viviendas', texto: '24 viviendas' }, { etiqueta: '40 viviendas', texto: '40 viviendas' }, CH.cancelar];
   }
   function rCalcPedirGarajes(e, out) {
-    T(out, '¿Y plazas de garaje? Dime cuántas hay (se suman +0,40 € por plaza al mes, sin IVA), o pulsa «Sin garaje».');
+    T(out, '¿Y plazas de garaje? Dime cuántas hay (se suman +' + euros(KB.condiciones.garaje_eur_plaza_mes, true) + ' por plaza al mes, ' + IVA() + '), o pulsa «Sin garaje».');
     e.esperando = 'calc_gar';
     out.chips = [{ etiqueta: 'Sin garaje', accion: 'calc_sin_garaje' }, { etiqueta: '10 plazas', texto: '10 plazas' }, { etiqueta: '20 plazas', texto: '20 plazas' }, { etiqueta: '40 plazas', texto: '40 plazas' }];
   }
   function rCalcResultado(e, out) {
     var c = e.calc, filas = calcularCuotas(c.viviendas, c.garajes || 0);
     e.esperando = null;
-    T(out, 'Con **' + descCalc({ viviendas: c.viviendas, garajes: c.garajes || 0 }) + '**, esta es la cuota orientativa al mes (sin IVA):');
+    T(out, 'Con **' + descCalc({ viviendas: c.viviendas, garajes: c.garajes || 0 }) + '**, esta es la cuota orientativa al mes (' + IVA() + '):');
     out.msgs.push({
-      tipo: 'calculo', viviendas: c.viviendas, garajes: c.garajes || 0, filas: filas,
-      nota: 'Cuota orientativa por mes, sin IVA: viviendas × precio del plan, con el mínimo por comunidad de cada plan' + (c.garajes ? ', más ' + c.garajes + ' × 0,40 € de garaje' : '') + '. El material se cobra aparte. El presupuesto final te lo confirma ' + KB.empresa.responsable + '.',
+      tipo: 'calculo', iva: IVA(), viviendas: c.viviendas, garajes: c.garajes || 0, filas: filas,
+      nota: 'Cuota orientativa por mes, ' + IVA() + ': viviendas × precio del plan, con el mínimo por comunidad de cada plan' + (c.garajes ? ', más ' + c.garajes + ' × ' + euros(KB.condiciones.garaje_eur_plaza_mes, true) + ' de garaje' : '') + '. El material se cobra aparte. El presupuesto final te lo confirma ' + KB.empresa.responsable + '.',
       acciones: [
         { etiqueta: 'Pedir presupuesto con estos datos', accion: 'presupuesto_calc', estilo: 'prim' },
         BTN.wa(textoWhatsApp(null, { viviendas: c.viviendas, garajes: c.garajes || 0 }, 'calculo'), 'Enviar por WhatsApp')
@@ -456,12 +522,13 @@
   }
 
   function rUrgencia(e, out, texto) {
+    if (!CFG.flujos.urgencias.activo) return rContacto(e, out);
     e.esperando = null;
     var desc = texto && !/^(tengo una urgencia|urgencia|es urgente|si es urgente)$/i.test(norm(texto)) ? texto.trim().slice(0, 300) : '';
     T(out, 'Entendido, vamos rápido. Si hay una urgencia **ahora mismo**, lo más rápido es llamar directamente:');
     A(out, [
-      { etiqueta: 'Llamar ahora · ' + KB.empresa.telefono, href: urlTel(), estilo: 'tel' },
-      BTN.wa('*URGENTE* · Aviso desde la web hdmantenimiento.com' + (desc ? '\n' + desc : '\nTengo una urgencia en la comunidad.'), 'WhatsApp urgente'),
+      { etiqueta: 'Llamar ahora · ' + CFG.flujos.urgencias.telefono, href: urlTelUrg(), estilo: 'tel' },
+      BTN.wa(CFG.flujos.urgencias.mensajeWhatsApp + (desc ? '\n' + desc : '\nTengo una urgencia en la comunidad.'), 'WhatsApp urgente'),
       { etiqueta: 'Que me llamen', accion: 'urgencia_callback', estilo: 'sec' }
     ], { estilo: 'urgente', titulo: 'Urgencia' });
     if (/fuga|agua|inund|tuberia|revent|chorro/.test(norm(texto || ''))) T(out, 'Mientras tanto, si sabes dónde está la llave de paso de la zona afectada y es seguro hacerlo, ciérrala.');
@@ -508,7 +575,8 @@
   }
 
   function rIncidencias(e, out) {
-    T(out, 'Con **HD Incidencias**, los vecinos avisan de una avería sin instalar nada: escanean el **QR del portal** con la cámara del móvil, cuentan qué pasa con una foto y reciben un **código de seguimiento** para ver el estado (recibida, visita, presupuesto, en curso o cerrada) sin llamar.');
+    if (!CFG.flujos.incidencias.activo) return rContacto(e, out);
+    T(out, CFG.flujos.incidencias.texto);
     T(out, 'Quien gestiona (presidente o administrador) lo ve todo en un tablero, y una incidencia solo se cierra con la **foto del trabajo y la factura**. Va incluida en todos los planes, sin coste extra. Si tu comunidad aún no tiene el QR, avisa por WhatsApp o por teléfono y queda registrado igual.');
     A(out, [
       { etiqueta: 'Ver la demo de incidencias', enlace: 'incidencias', estilo: 'prim' },
@@ -556,7 +624,7 @@
 
   function rFallback(e, out) {
     e.fallos = (e.fallos || 0) + 1;
-    T(out, 'No estoy seguro de haberte entendido. Puedo ayudarte con los **planes y la cuota** de tu comunidad, **arreglos** (fontanería, electricidad, cerrajería, albañilería, pintura, cubiertas), **urgencias**, el **aviso de averías por QR** o tu **solicitud de presupuesto**.');
+    T(out, CFG.respuestas.fallback);
     if (e.fallos >= 2) { T(out, 'Si lo prefieres, habla directamente con ' + KB.empresa.responsable + ':'); A(out, [BTN.tel(), BTN.wa('Hola, vengo de la web hdmantenimiento.com y quería hacer una consulta.')]); }
     out.chips = chipsInicio();
   }
@@ -566,6 +634,8 @@
   var OPCIONES_SERV = [{ id: 'plan', etiqueta: PLAN_LABEL }].concat(KB.servicios.map(function (s) { return { id: s.id, etiqueta: s.nombre }; }));
 
   function iniciarFlujo(e, out, tipo, pre) {
+    if (tipo === 'presupuesto' && !CFG.flujos.presupuesto.activo) return rContacto(e, out);
+    if (tipo === 'urgencia' && !CFG.flujos.urgencias.activo) return rContacto(e, out);
     var d = {};
     ['nombre', 'rol', 'telefono', 'email', 'localidad', 'cubierta', 'viviendas', 'garajes'].forEach(function (k) { if (e.datos[k] !== undefined && e.datos[k] !== null) d[k] = e.datos[k]; });
     if (e.datos.servicioId && tipo === 'presupuesto') { d.servicioId = e.datos.servicioId; d.servicio = servicioPorId(e.datos.servicioId).nombre; }
@@ -574,7 +644,7 @@
     for (var k in pre) d[k] = pre[k];
     e.flujo = { tipo: tipo, paso: null, datos: d, conCalc: !!pre.conCalc };
     e.esperando = null;
-    if (tipo === 'urgencia') T(out, 'Te pido 4 datos y lo marcamos como **urgente**. Si es grave, no esperes: llama al ' + KB.empresa.telefono + '.');
+    if (tipo === 'urgencia') T(out, 'Te pido 4 datos y lo marcamos como **urgente**. Si es grave, no esperes: llama al ' + CFG.flujos.urgencias.telefono + '.');
     else T(out, 'Perfecto. Te pido unos datos y le llega a ' + KB.empresa.responsable + ' para preparar tu presupuesto (por escrito, ' + KB.proceso.presupuesto_plazo + '). Puedes escribir «cancelar» cuando quieras.');
     siguientePaso(e, out);
   }
@@ -583,6 +653,7 @@
     var d = f.datos, pasos = PASOS[f.tipo];
     for (var i = 0; i < pasos.length; i++) {
       var p = pasos[i];
+      if (f.tipo === 'presupuesto' && ((p === 'rol' && !CFG.flujos.presupuesto.pedirRol) || (p === 'localidad' && !CFG.flujos.presupuesto.pedirMunicipio))) continue;
       if (p === 'contacto' && (d.telefono || d.email)) continue;
       if (p === 'telefono' && d.telefono) continue;
       if (p === 'servicio' && d.servicio) continue;
@@ -600,7 +671,7 @@
     var d = f.datos;
     switch (p) {
       case 'nombre': T(out, '¿Cómo te llamas?'); out.chips = [CH.cancelar]; break;
-      case 'rol': T(out, 'Gracias, ' + d.nombre + '. ¿Eres…?'); out.chips = ROLES.map(function (r) { return { etiqueta: r, accion: 'rol', valor: r }; }).concat([CH.cancelar]); break;
+      case 'rol': T(out, 'Gracias, ' + d.nombre + '. ¿Tú eres…?'); out.chips = ROLES.map(function (r) { return { etiqueta: r, accion: 'rol', valor: r }; }).concat([CH.cancelar]); break;
       case 'contacto': T(out, '¿En qué **teléfono o correo** te contactamos?'); out.chips = [CH.cancelar]; break;
       case 'telefono': T(out, (d.nombre ? d.nombre + ', ¿' : '¿') + 'a qué **teléfono** te llamamos?'); out.chips = [CH.cancelar]; break;
       case 'localidad': T(out, f.tipo === 'urgencia' ? '¿Dónde es? Dime el **municipio** (y si quieres, la dirección).' : '¿En qué **municipio** está la comunidad o la finca?'); out.chips = ['Málaga', 'Torremolinos', 'Benalmádena', 'Fuengirola', 'Mijas'].map(function (m) { return { etiqueta: m, texto: m }; }).concat([CH.cancelar]); break;
@@ -635,7 +706,7 @@
       case 'nombre':
         var nom = extraerNombre(texto);
         if (!nom) { T(out, 'Perdona, no he pillado tu nombre. ¿Cómo te llamas?'); out.chips = [CH.cancelar]; return; }
-        d.nombre = nom; break;
+        d.nombre = nom; e.datos.nombre = nom; break;
       case 'rol':
         if (accion === 'rol' && valor) d.rol = valor;
         else if (contiene(n, ['admin'])) d.rol = ROLES[0];
@@ -648,7 +719,7 @@
         if (!d.telefono && !d.email) { T(out, 'No me parece un teléfono o un correo válido. Escríbeme, por ejemplo, «600 000 000» o «nombre@correo.com».'); out.chips = [CH.cancelar]; return; }
         break;
       case 'telefono':
-        if (!d.telefono) { T(out, 'Necesito un teléfono para llamarte (9 cifras, por ejemplo «600 000 000»). Si es grave, llama tú directamente:'); A(out, [{ etiqueta: 'Llamar ahora · ' + KB.empresa.telefono, href: urlTel(), estilo: 'tel' }], { estilo: 'urgente' }); out.chips = [CH.cancelar]; return; }
+        if (!d.telefono) { T(out, 'Necesito un teléfono para llamarte (9 cifras, por ejemplo «600 000 000»). Si es grave, llama tú directamente:'); A(out, [{ etiqueta: 'Llamar ahora · ' + CFG.flujos.urgencias.telefono, href: urlTelUrg(), estilo: 'tel' }], { estilo: 'urgente' }); out.chips = [CH.cancelar]; return; }
         break;
       case 'localidad':
         var mun = ent.municipio, fuera = !mun;
@@ -691,10 +762,155 @@
       acciones: [
         { etiqueta: urg ? 'Enviar aviso urgente' : 'Enviar solicitud', accion: 'enviar', estilo: 'prim' },
         { etiqueta: 'Enviar resumen por WhatsApp', href: urlWhatsApp(d, calc, urg ? 'urgencia' : 'presupuesto'), estilo: 'wa', externo: true }
-      ].concat(urg ? [{ etiqueta: 'Llamar ahora · ' + KB.empresa.telefono, href: urlTel(), estilo: 'tel' }] : []),
+      ].concat(urg ? [{ etiqueta: 'Llamar ahora · ' + CFG.flujos.urgencias.telefono, href: urlTelUrg(), estilo: 'tel' }] : []),
       privacidad: true
     });
     out.chips = [{ etiqueta: urg ? 'Enviar aviso urgente' : 'Enviar solicitud', accion: 'enviar' }, { etiqueta: 'Corregir datos', accion: 'corregir' }, CH.cancelar];
+  }
+
+
+  /* ============================ SALUDO Y NOMBRE ============================ */
+  var NO_NOMBRE = ['de', 'del', 'desde', 'en', 'y', 'e', 'o', 'que', 'para', 'por', 'con', 'el', 'la', 'los', 'las', 'un', 'una', 'mi', 'su', 'tu', 'yo', 'aqui', 'nuevo', 'nueva', 'muy', 'bastante',
+    'necesito', 'quiero', 'tengo', 'queria', 'quisiera', 'busco', 'vivo', 'llamo', 'escribo', 'os', 'te', 'le', 'me', 'se', 'no', 'si', 'ya', 'otra', 'otro',
+    'administrador', 'administradora', 'presidente', 'presidenta', 'vecino', 'vecina', 'propietario', 'propietaria', 'inquilino', 'inquilina', 'particular', 'cliente', 'clienta',
+    'dueno', 'duena', 'encargado', 'encargada', 'conserje', 'portero', 'portera', 'socio', 'socia', 'urgente', 'hola', 'buenas', 'gracias', 'tambien', 'del', 'quien', 'alguien', 'sobre', 'como', 'pues', 'bueno', 'vale'];
+  function palabraNombreValida(w) { return /^[\p{L}][\p{L}'-]{1,24}$/u.test(w) && NO_NOMBRE.indexOf(norm(w)) < 0; }
+  function nombreValido(s) {
+    var ps = String(s || '').trim().split(/\s+/).filter(Boolean);
+    if (!ps.length || ps.length > 3 || !ps.every(palabraNombreValida)) return null;
+    return capitalizar(ps.join(' ')).slice(0, 40);
+  }
+  /** Busca «me llamo X», «mi nombre es X» o «soy X» (al principio o tras un saludo/coma). → { nombre, antes, despues } */
+  function extraerNombreLibre(texto) {
+    var s = String(texto || '');
+    var re = /(^|[\s,.;:!¡¿?])(me llamo|mi nombre es|soy)\s+([\p{L}][\p{L}'-]*)(?:\s+([\p{L}][\p{L}'-]*))?/iu;
+    var m = s.match(re);
+    if (!m) return null;
+    var antes = s.slice(0, m.index + m[1].length);
+    if (/^soy$/i.test(m[2]) && norm(antes) && !/[,.;:!¡¿?]\s*$/.test(antes) && !/^(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|ey|que tal|holi|saludos)$/.test(norm(antes))) return null;
+    if (!palabraNombreValida(m[3])) return null;
+    var nombre = m[3], fin = m.index + m[0].length;
+    if (m[4]) { if (palabraNombreValida(m[4])) nombre += ' ' + m[4]; else fin -= m[4].length; }
+    return { nombre: capitalizar(nombre), antes: antes, despues: s.slice(fin) };
+  }
+  var RE_SALUDO_INI = /^\s*[¡!¿]*\s*(hola+|holi|buenas(?:\s+(?:tardes|noches|d[ií]as))?|buen(?:os)?\s+d[ií]as?|hey|ey|saludos|qu[eé]\s+tal)(?![\p{L}])[\s,.!¡¿?]*/iu;
+  var RE_CORTESIA = /^\s*[¡!¿]*\s*(qu[eé] tal(?: est[aá]s)?|c[oó]mo est[aá]s|c[oó]mo va(?: todo)?|c[oó]mo andas|buenas(?: tardes| noches)?|buenos d[ií]as|qu[eé] hay)(?![\p{L}])[\s,.!¡¿?]*/iu;
+  /** Analiza saludos y presentaciones: → { esSaludo, nombre, resto } (resto = lo que queda por responder). */
+  function analizarSaludo(texto) {
+    var s = String(texto || '').trim(), esSaludo = false, m = s.match(RE_SALUDO_INI);
+    if (m) { esSaludo = true; s = s.slice(m[0].length); }
+    for (var i = 0; i < 3; i++) { var c = s.match(RE_CORTESIA); if (!c) break; esSaludo = true; s = s.slice(c[0].length); }
+    var nombre = null, nl = extraerNombreLibre(s);
+    if (nl && (!norm(nl.antes) || esSaludo)) { nombre = nl.nombre; s = nl.despues; }
+    else if (nl) nombre = nl.nombre;
+    s = s.replace(/^[\s,.;:!¡¿?]*(y\s+)?/i, '');
+    for (var j = 0; j < 2; j++) { var c2 = s.match(RE_CORTESIA); if (!c2) break; esSaludo = true; s = s.slice(c2[0].length); }
+    s = s.replace(/^[\s,.;:!¡¿?]+/, '').trim();
+    if (/^(encantad[oa]|un saludo|saludos)?[\s.!]*$/i.test(s)) s = '';
+    return { esSaludo: esSaludo, nombre: nombre, resto: s };
+  }
+  function textoSaludo(e) { var nom = e && e.datos && e.datos.nombre; return nom ? CFG.respuestas.saludoConNombre.replace(/\{nombre\}/g, nom) : CFG.respuestas.saludoSinNombre; }
+  function textoSaludoCorto(e) { var t = textoSaludo(e), i = t.indexOf('?'); return i > 0 ? t.slice(0, i + 1) : t; }
+  function rSaludoUsuario(e, out) { e.esperando = null; T(out, textoSaludo(e)); out.chips = chipsInicio(); }
+
+  /* ============================ CAPA LLM (contrato JSON) ============================ */
+  var INTENTS = ['saludo', 'planes', 'calculo', 'urgencia', 'fuga', 'servicio', 'servicios', 'incidencias', 'presupuesto', 'zona', 'particular', 'contacto', 'humano', 'faq', 'gracias', 'adios', 'si', 'no', 'general', 'fallback'];
+  var ACTIONS = { none: null, show_calculator: 'calculo', start_quote: 'presupuesto', show_urgency: 'urgencia', show_incidencias: 'incidencias', show_plans: 'planes', contact: 'contacto' };
+  /** Valida la respuesta del proxy: { reply, intent, extracted:{name,viviendas,garajes,municipio,urgent}, action, servicio?, faq? } → objeto limpio o null. */
+  function validarLLM(obj) {
+    if (typeof obj === 'string') { try { obj = JSON.parse(obj); } catch (err) { return null; } }
+    if (!obj || typeof obj !== 'object' || INTENTS.indexOf(obj.intent) < 0) return null;
+    var x = obj.extracted && typeof obj.extracted === 'object' ? obj.extracted : {};
+    var r = {
+      reply: typeof obj.reply === 'string' ? obj.reply.slice(0, 800) : '',
+      intent: obj.intent,
+      action: Object.prototype.hasOwnProperty.call(ACTIONS, obj.action) ? obj.action : 'none',
+      servicio: typeof obj.servicio === 'string' && servicioPorId(obj.servicio) ? obj.servicio : null,
+      faq: typeof obj.faq === 'string' && KB.faqs[obj.faq] ? obj.faq : null,
+      extracted: {
+        name: x.name ? nombreValido(x.name) : null,
+        viviendas: x.viviendas != null ? numeroValido(x.viviendas, 1) : null,
+        garajes: x.garajes != null ? numeroValido(x.garajes, 0) : null,
+        municipio: typeof x.municipio === 'string' && x.municipio.trim() ? x.municipio.trim().slice(0, 60) : null,
+        urgent: x.urgent === true
+      }
+    };
+    return r;
+  }
+  function importesPermitidos() {
+    var s = [KB.condiciones.garaje_eur_plaza_mes, KB.urgencias.salida_fuera_horario_eur];
+    KB.planes.forEach(function (p) { s.push(p.precio_vivienda_mes_eur, p.minimo_comunidad_eur, p.hora_oficial_eur); });
+    return s.map(function (v) { return Math.round(v * 100); });
+  }
+  /** Texto libre del LLM: solo se muestra si no inventa importes, teléfonos, correos o enlaces y respeta el tuteo. */
+  function replySegura(reply) {
+    var r = String(reply || '').trim();
+    if (!r || r.length > 700) return null;
+    if (/\b(usted|ustedes|disculpe|indíqueme|indiqueme|desea usted)\b/i.test(r)) return null;
+    var ok = importesPermitidos(), m = r.match(/\d+(?:[.,]\d{1,2})?\s*(?:€|euros?)/gi) || [];
+    for (var i = 0; i < m.length; i++) { var v = Math.round(parseFloat(m[i].replace(',', '.')) * 100); if (ok.indexOf(v) < 0) return null; }
+    var tels = r.match(/\b[6789]\d{2}[\s.]?\d{3}[\s.]?\d{3}\b/g) || [], ofi = [KB.empresa.telefono, CFG.flujos.urgencias.telefono].map(function (t) { return t.replace(/\D/g, ''); });
+    for (var j = 0; j < tels.length; j++) if (ofi.indexOf(tels[j].replace(/\D/g, '')) < 0) return null;
+    var mails = r.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) || [];
+    for (var k = 0; k < mails.length; k++) if (mails[k].toLowerCase() !== KB.empresa.email) return null;
+    if (/https?:\/\/(?!(www\.)?hdmantenimiento\.com|wa\.me)/i.test(r)) return null;
+    return r;
+  }
+  function fusionarLLM(llm, ent) {
+    var x = llm.extracted;
+    if (x.viviendas && !ent.viviendas) ent.viviendas = x.viviendas;
+    if (x.garajes != null && ent.garajes == null) ent.garajes = x.garajes;
+    if (x.municipio && !ent.municipio && !ent.fueraZona) { var mm = detectarMunicipio(x.municipio); if (mm) ent.municipio = mm; else if (!/^(malaga y alrededores|ninguno|desconocido|null)$/.test(norm(x.municipio))) ent.fueraZona = capitalizar(x.municipio); }
+    if (x.urgent) ent.urgente = true;
+  }
+  function intencionDesdeLLM(llm, texto, ent) {
+    var n = norm(texto), id = llm.intent;
+    if (llm.extracted.urgent) id = 'urgencia';
+    else if (ACTIONS[llm.action]) id = ACTIONS[llm.action];
+    if (id === 'fallback') return null;
+    if (id === 'general' || (id === 'faq' && !llm.faq)) { var rep = replySegura(llm.reply); return rep ? { id: 'general', reply: rep } : null; }
+    var servicio = llm.servicio || (detectarServicio(texto) ? detectarServicio(texto).id : null);
+    if (id === 'servicio' && !servicio) return null;
+    var pl = planPorTexto(n);
+    return { id: id, servicio: servicio, faq: llm.faq, precio: contiene(n, W.precio), plan: pl ? pl.id : null, entidades: ent };
+  }
+  /** ¿Merece la pena preguntar al LLM? (no durante pasos guiados, números esperados ni saludos simples) */
+  function debeUsarLLM(estado, texto) {
+    if (!CFG.llm.activo) return false;
+    var f = estado && estado.flujo;
+    if (f && !f.pausado && f.paso && f.paso !== 'resumen') return false;
+    if (estado && ['calc_viv', 'calc_gar', 'fuga'].indexOf(estado.esperando) >= 0) return false;
+    var s = analizarSaludo(texto);
+    if ((s.esSaludo || s.nombre) && !s.resto) return false;
+    return norm(texto).length >= 2;
+  }
+  /** Carga que se envía al proxy: turnos recientes + estado de la sesión. */
+  function payloadLLM(estado, historial, texto) {
+    estado = estado || crearEstado();
+    var c = estado.calc && estado.calc.viviendas ? { viviendas: estado.calc.viviendas, garajes: estado.calc.garajes || 0, cuotas: textoCuotas({ viviendas: estado.calc.viviendas, garajes: estado.calc.garajes || 0 }) } : null;
+    return {
+      message: String(texto || '').slice(0, 1000),
+      history: (historial || []).slice(-8).map(function (h) { return { role: h.de === 'yo' ? 'user' : 'assistant', content: String(h.texto || '').slice(0, 500) }; }),
+      state: { clientName: (estado.datos && estado.datos.nombre) || null, lastCalculation: c, activeFlow: estado.flujo ? { tipo: estado.flujo.tipo, paso: estado.flujo.paso } : null, municipio: (estado.datos && estado.datos.localidad) || null }
+    };
+  }
+  /** Llama al proxy con tiempo límite. Cualquier fallo → null (el motor local responde). */
+  function llamarLLM(endpoint, payload, opts) {
+    opts = opts || {};
+    var f = opts.fetch || (typeof fetch !== 'undefined' ? fetch : null);
+    if (!endpoint || !f) return Promise.resolve(null);
+    var ms = opts.timeoutMs || CFG.llm.timeoutMs || 6000;
+    var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    return new Promise(function (resolver) {
+      var hecho = false;
+      function fin(v) { if (!hecho) { hecho = true; clearTimeout(t); resolver(v); } }
+      var t = setTimeout(function () { if (ctl) ctl.abort(); fin(null); }, ms);
+      Promise.resolve().then(function () {
+        return f(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload), signal: ctl ? ctl.signal : undefined });
+      }).then(function (r) { if (!r || !r.ok) return null; return r.json(); })
+        .then(function (j) { fin(j ? validarLLM(j) : null); })
+        .catch(function () { fin(null); });
+    });
   }
 
   /* ============================ ENTRADA PRINCIPAL ============================ */
@@ -708,17 +924,18 @@
   function responder(estadoPrevio, entrada) {
     var e = clonar(estadoPrevio || crearEstado());
     var out = { msgs: [], chips: [] };
-    var accion = null, valor = null, texto = '';
-    if (typeof entrada === 'string') texto = entrada; else if (entrada) { accion = entrada.accion || null; valor = entrada.valor == null ? null : entrada.valor; texto = entrada.texto || ''; }
+    var accion = null, valor = null, texto = '', llm = null;
+    if (typeof entrada === 'string') texto = entrada; else if (entrada) { accion = entrada.accion || null; valor = entrada.valor == null ? null : entrada.valor; texto = entrada.texto || ''; llm = entrada.llm ? validarLLM(entrada.llm) : null; }
     texto = String(texto).slice(0, 1000);
-    procesar(e, out, accion, valor, texto);
+    procesar(e, out, accion, valor, texto, accion ? null : llm);
     if (!out.chips.length) out.chips = chipsInicio();
     if (e.flujo && e.flujo.pausado && e.flujo.paso !== 'resumen' && !out.chips.some(function (c) { return c.accion === 'continuar'; })) out.chips = [CH.seguir].concat(out.chips).slice(0, 8);
     e.chips = out.chips;
-    return { estado: e, mensajes: out.msgs, chips: out.chips };
+    if (e.datos && e.datos.nombre) e.nombreCliente = e.datos.nombre;
+    return { estado: e, mensajes: out.msgs, chips: out.chips, fuente: out.fuente || 'local' };
   }
 
-  function procesar(e, out, accion, valor, texto) {
+  function procesar(e, out, accion, valor, texto, llm) {
     var n = norm(texto);
     // --- acciones de sistema
     if (accion === 'reset') { var nuevo = crearEstado(); for (var k in e) delete e[k]; for (k in nuevo) e[k] = nuevo[k]; return rSaludo(e, out); }
@@ -729,7 +946,7 @@
         e.ultimaSolicitud = e.flujo ? clonar(e.flujo) : e.ultimaSolicitud;
         e.flujo = null;
         T(out, urg ? '**Aviso urgente recibido.** Si es grave, lo más rápido sigue siendo llamar al ' + KB.empresa.telefono + '.' : '**Recibido, te contestamos en ' + KB.horario.respuesta_formulario + '.** El presupuesto por escrito llega ' + KB.proceso.presupuesto_plazo + ' y no se ejecuta nada sin que lo aceptéis.');
-        if (urg) A(out, [{ etiqueta: 'Llamar ahora · ' + KB.empresa.telefono, href: urlTel(), estilo: 'tel' }], { estilo: 'urgente' });
+        if (urg) A(out, [{ etiqueta: 'Llamar ahora · ' + CFG.flujos.urgencias.telefono, href: urlTelUrg(), estilo: 'tel' }], { estilo: 'urgente' });
         out.chips = [CH.planes, CH.inc, { etiqueta: 'Nueva consulta', accion: 'reset' }];
       } else {
         T(out, '**No hemos podido enviar el mensaje.** Mándanos el resumen por WhatsApp (ya va con todos tus datos), llámanos al ' + KB.empresa.telefono + ' o escribe a ' + KB.empresa.email + '.');
@@ -792,7 +1009,18 @@
     }
 
     // --- texto libre
+    var esperaNum = ['calc_viv', 'calc_gar', 'fuga'].indexOf(e.esperando) >= 0;
+    var sal = analizarSaludo(texto);
+    if (sal.nombre) e.datos.nombre = sal.nombre;
+    else if (llm && llm.extracted.name) e.datos.nombre = llm.extracted.name;
+    if (!esperaNum && (sal.esSaludo || sal.nombre) && !sal.resto) return rSaludoUsuario(e, out);
+    if (!esperaNum && sal.resto && (sal.esSaludo || sal.nombre) && norm(sal.resto) !== n) {
+      T(out, sal.esSaludo ? textoSaludoCorto(e) : 'Encantado de conocerte, ' + e.datos.nombre + '.');
+      texto = sal.resto; n = norm(texto);
+    }
+    if (llm && llm.intent === 'saludo' && !llm.extracted.urgent && !esperaNum) return rSaludoUsuario(e, out);
     var ent = extraer(texto);
+    if (llm) fusionarLLM(llm, ent);
     if (ent.telefono) e.datos.telefono = ent.telefono;
     if (ent.email) e.datos.email = ent.email;
     if (ent.municipio && ent.municipio !== 'Alhaurín') { e.datos.localidad = ent.municipio; e.datos.cubierta = true; }
@@ -816,12 +1044,17 @@
       if (soloDe(n, W.no) || /puede esperar|no es urgente/.test(n)) return rServicio(e, out, 'fontaneria', false);
     }
 
-    var it = detectarIntencion(texto);
+    var it = null;
+    if (llm) { it = intencionDesdeLLM(llm, texto, ent); if (it) out.fuente = 'llm'; }
+    if (!it) it = detectarIntencion(texto);
+    if (it.id === 'urgencia' && !ent.urgente && !e.datos.pendienteDetalle) e.datos.pendienteDetalle = texto.trim().slice(0, 300);
     if (it.id !== 'fallback') e.fallos = 0;
+    if (ent.municipio && ent.municipio !== 'Alhaurín' && ['calculo', 'planes', 'servicio', 'servicios'].indexOf(it.id) >= 0) T(out, 'Sí, trabajamos en **' + ent.municipio + '**.');
     switch (it.id) {
       case 'vacio': out.chips = e.chips && e.chips.length ? e.chips : chipsInicio(); return;
       case 'urgencia': e.datos.pendienteDetalle = texto.trim().slice(0, 300); return rUrgencia(e, out, texto);
-      case 'saludo': return rSaludo(e, out);
+      case 'saludo': return rSaludoUsuario(e, out);
+      case 'general': T(out, it.reply); out.chips = chipsInicio(); return;
       case 'gracias': T(out, '¡A ti! Si necesitas algo más, aquí estoy.'); out.chips = chipsInicio(); return;
       case 'adios': T(out, '¡Hasta pronto! Si surge algo en la comunidad, ya sabes dónde estamos: ' + KB.empresa.telefono + '.'); return;
       case 'si': return contestarSi(e, out);
@@ -866,13 +1099,17 @@
     T(out, 'Sin problema. Si te surge cualquier cosa, aquí estoy.'); out.chips = chipsInicio();
   }
 
-  return {
-    KB: KB, ENDPOINT: ENDPOINT, ROLES: ROLES,
+  API = {
+    KB: KB, ENDPOINT: API.ENDPOINT, ROLES: ROLES,
     norm: norm, lev: lev, contiene: contiene, euros: euros,
     extraer: extraer, extraerTelefono: extraerTelefono, extraerEmail: extraerEmail, extraerViviendas: extraerViviendas, extraerGarajes: extraerGarajes,
     detectarMunicipio: detectarMunicipio, detectarFueraZona: detectarFueraZona, detectarServicio: detectarServicio, detectarIntencion: detectarIntencion,
     calcularCuotas: calcularCuotas, textoCuotas: textoCuotas,
     resolverEnlace: resolverEnlace, urlWhatsApp: urlWhatsApp, textoWhatsApp: textoWhatsApp, payloadFormSubmit: payloadFormSubmit,
-    crearEstado: crearEstado, responder: responder
+    crearEstado: crearEstado, responder: responder,
+    configPorDefecto: configPorDefecto, aplicarConfig: aplicarConfig, configActual: configActual,
+    analizarSaludo: analizarSaludo, extraerNombreLibre: extraerNombreLibre, textoSaludo: textoSaludo,
+    validarLLM: validarLLM, replySegura: replySegura, debeUsarLLM: debeUsarLLM, payloadLLM: payloadLLM, llamarLLM: llamarLLM, INTENTS: INTENTS
   };
+  return API;
 });

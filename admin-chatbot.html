@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel del asistente · HD Mantenimiento</title>
+<link rel="stylesheet" href="css/chatbot-admin.css">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#12263F">
+</head>
+<body class="adm">
+<header class="adm-cab">
+  <img src="img/ligadura-horizontal-negativo.svg" alt="HD · Mantenimiento y reformas" width="140" height="41">
+  <div class="adm-cab-txt"><h1>Panel del asistente</h1><p>Configuración privada del chat de la web</p></div>
+  <button type="button" class="adm-btn adm-btn-borde" id="adm-salir" hidden>Cerrar sesión</button>
+</header>
+
+<main class="adm-main">
+  <section class="adm-login" id="adm-login" aria-labelledby="adm-login-tit">
+    <h2 id="adm-login-tit">Acceso de administración</h2>
+    <p>Entra con la contraseña de administración del servidor del asistente.</p>
+    <form id="adm-form-login" method="post" action="javascript:void(0)" autocomplete="off">
+      <label for="adm-pass">Contraseña</label>
+      <input id="adm-pass" name="password" type="password" autocomplete="current-password" required>
+      <button class="adm-btn adm-btn-prim" type="submit">Entrar</button>
+      <p class="adm-msg" id="adm-login-msg" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="adm-panel" id="adm-panel" hidden>
+    <div class="adm-barra">
+      <div class="adm-estado" id="adm-estado"></div>
+      <div class="adm-barra-btns">
+        <button type="button" class="adm-btn adm-btn-borde" id="adm-exportar">Exportar JSON</button>
+        <label class="adm-btn adm-btn-borde" for="adm-importar">Importar JSON</label><input type="file" id="adm-importar" accept="application/json,.json" hidden>
+        <button type="button" class="adm-btn adm-btn-borde" id="adm-restaurar">Restaurar valores por defecto</button>
+        <button type="button" class="adm-btn adm-btn-prim" id="adm-guardar">Guardar cambios</button>
+      </div>
+    </div>
+    <p class="adm-msg" id="adm-msg" role="status" aria-live="polite"></p>
+    <form id="adm-config" novalidate></form>
+  </section>
+</main>
+<script src="js/config.js"></script>
+<script src="js/chatbot-engine.js"></script>
+<script src="js/chatbot-admin.js"></script>
+</body>
+</html>

@@ -299,3 +299,143 @@ test('30 · intención detectada sin acentos ni mayúsculas', () => {
   assert.equal(E.detectarIntencion('hay una gotera en la azotea').servicio, 'cubiertas');
   assert.equal(E.detectarIntencion('presupuesto para pintar la escalera').id, 'presupuesto');
 });
+
+
+/* =================== v2 · saludo personalizado, tuteo, NLU coloquial, capa LLM y configuración =================== */
+const ultimoTexto = (r) => textoDe(r.mensajes);
+
+test('31 · saludo sin nombre: tuteo y fórmula fija', () => {
+  for (const s of ['hola', 'Buenas', 'qué tal', '¡Hola! ¿qué tal?', 'buenos días']) {
+    const r = E.responder(null, s);
+    assert.equal(ultimoTexto(r), '¡Hola! ¿Cómo estás? ¿En qué puedo ayudarte?', s);
+  }
+});
+
+test('32 · «Hola, soy Nicolás» → «Hola Nicolás, ¿cómo estás? ¿En qué puedo ayudarte?» y se recuerda', () => {
+  const r = E.responder(null, 'Hola, soy Nicolás');
+  assert.equal(ultimoTexto(r), 'Hola Nicolás, ¿cómo estás? ¿En qué puedo ayudarte?');
+  assert.equal(r.estado.datos.nombre, 'Nicolás');
+  const r2 = E.responder(r.estado, 'buenas');
+  assert.equal(ultimoTexto(r2), 'Hola Nicolás, ¿cómo estás? ¿En qué puedo ayudarte?');
+});
+
+test('33 · el nombre se recuerda si se dice en cualquier momento («me llamo…», flujo de presupuesto)', () => {
+  let { estado } = conversa(['me llamo Lucía Pérez']);
+  assert.equal(estado.datos.nombre, 'Lucía Pérez');
+  ({ estado } = conversa(['quiero un presupuesto', 'Andrés', { accion: 'cancelar' }]));
+  assert.equal(E.responder(estado, 'hola').mensajes[0].texto, 'Hola Andrés, ¿cómo estás? ¿En qué puedo ayudarte?');
+  assert.equal(E.analizarSaludo('soy de Mijas').nombre, null);
+  assert.equal(E.analizarSaludo('soy administrador de fincas').nombre, null);
+  assert.equal(E.analizarSaludo('soy el presidente').nombre, null);
+});
+
+test('34 · saludo con pregunta: saluda por el nombre y responde a la pregunta', () => {
+  const r = E.responder(null, 'Buenas, soy Pedro y tenemos una fuga en el garaje');
+  assert.equal(r.mensajes[0].texto, 'Hola Pedro, ¿cómo estás?');
+  assert.match(ultimoTexto(r), /saliendo agua ahora mismo/);
+  assert.equal(r.estado.datos.nombre, 'Pedro');
+});
+
+test('35 · tuteo en todo el motor y en la configuración por defecto (nunca «usted»)', () => {
+  const src = readFileSync(path.join(RAIZ, 'js/chatbot-engine.js'), 'utf8');
+  const literales = (src.match(/'(?:[^'\\]|\\.)*'/g) || []).join('\n');
+  assert.doesNotMatch(literales, /\b(usted|ustedes|disculpe|indíqueme|le ayudo|desea)\b/i);
+  assert.doesNotMatch(JSON.stringify(E.configPorDefecto()), /\busted\b/i);
+});
+
+test('36 · NLU coloquial sin palabras clave exactas', () => {
+  const casos = [
+    ['se nos está saliendo el agua por el techo del garaje', (r) => r.mensajes.some((m) => m.estilo === 'urgente')],
+    ['oye, ¿cuánto nos saldría el mantenimiento para un bloque de 18 pisos?', (r) => r.mensajes.some((m) => m.tipo === 'calculo' && m.viviendas === 18)],
+    ['¿cómo pueden los vecinos dar parte de una avería?', (r) => /QR del portal/.test(textoDe(r.mensajes))],
+    ['se ha fundido la luz de la escalera', (r) => /Electricidad de zonas comunes/.test(textoDe(r.mensajes))],
+    ['¿me pasas con alguien?', (r) => r.mensajes.some((m) => m.tipo === 'acciones' && m.acciones.some((a) => a.href === 'tel:+34605455659'))],
+    ['¿podéis venir a echar un vistazo a la fachada?', (r) => r.estado.flujo && r.estado.flujo.tipo === 'presupuesto']
+  ];
+  for (const [t, ok] of casos) assert.ok(ok(E.responder(null, t)), t);
+});
+
+test('37 · pregunta doble: calculadora + municipio en el mismo mensaje', () => {
+  const r = E.responder(null, '¿Cuánto saldría para 20 viviendas? ¿Trabajáis en Mijas?');
+  assert.match(textoDe(r.mensajes), /Sí, trabajamos en \*\*Mijas\*\*/);
+  assert.deepEqual(r.mensajes.find((m) => m.tipo === 'calculo').filas.map((f) => f.totalTexto), ['25,00 €', '50,00 €', '100,00 €']);
+});
+
+test('38 · contrato LLM: la intención la pone el modelo, las cifras las calcula el motor', () => {
+  const llm = { reply: 'Te sale por 999 € al mes', intent: 'calculo', extracted: { name: 'nicolás', viviendas: 32, garajes: 20, municipio: 'Torremolinos', urgent: false }, action: 'show_calculator' };
+  const r = E.responder(null, { texto: 'pues mira, somos un edificio grandecito y queremos saber qué nos costaría lo vuestro', llm });
+  assert.equal(r.fuente, 'llm');
+  const c = r.mensajes.find((m) => m.tipo === 'calculo');
+  assert.deepEqual(c.filas.map((f) => f.totalTexto), ['48,00 €', '88,00 €', '136,00 €']);
+  assert.doesNotMatch(JSON.stringify(r.mensajes), /999/);
+  assert.equal(r.estado.datos.nombre, 'Nicolás');
+  assert.match(textoDe(r.mensajes), /Torremolinos/);
+});
+
+test('39 · contrato LLM: urgencia, incidencias y presupuesto se pintan con las tarjetas deterministas', () => {
+  const base = { reply: '', extracted: {}, action: 'none' };
+  let r = E.responder(null, { texto: 'esto es un desastre, hay agua por la escalera', llm: { ...base, intent: 'general', extracted: { urgent: true } } });
+  assert.ok(r.mensajes.find((m) => m.estilo === 'urgente').acciones.some((a) => a.href === 'tel:+34605455659'));
+  r = E.responder(null, { texto: 'lo del cartelito ese del portal', llm: { ...base, intent: 'incidencias', action: 'show_incidencias' } });
+  assert.ok(r.mensajes.some((m) => m.tipo === 'acciones' && m.acciones.some((a) => a.enlace === 'incidencias')));
+  r = E.responder(null, { texto: 'mandadme a alguien', llm: { ...base, intent: 'presupuesto', action: 'start_quote' } });
+  assert.equal(r.estado.flujo.tipo, 'presupuesto');
+  r = E.responder(null, { texto: 'holaaa', llm: { ...base, intent: 'saludo', extracted: { name: 'Marta' } } });
+  assert.equal(textoDe(r.mensajes), 'Hola Marta, ¿cómo estás? ¿En qué puedo ayudarte?');
+});
+
+test('40 · respuestas libres del LLM: se descartan si inventan importes, teléfonos o usan «usted»', () => {
+  assert.equal(E.replySegura('Claro, mándanos las fotos por WhatsApp al 605 455 659.'), 'Claro, mándanos las fotos por WhatsApp al 605 455 659.');
+  assert.equal(E.replySegura('El arreglo cuesta 45 €.'), null);
+  assert.equal(E.replySegura('Llama al 600 111 222.'), null);
+  assert.equal(E.replySegura('Si usted lo desea, le llamamos.'), null);
+  assert.ok(E.replySegura('El plan Básico va a 1,25 € por vivienda.'));
+  const r = E.responder(null, { texto: '¿os puedo mandar fotos?', llm: { intent: 'general', reply: 'Sí, usted puede.', extracted: {}, action: 'none' } });
+  assert.equal(r.fuente, 'local');
+  assert.equal(E.validarLLM('no es json'), null);
+  assert.equal(E.validarLLM({ intent: 'hackear' }), null);
+  assert.deepEqual(E.validarLLM({ intent: 'calculo', extracted: { viviendas: '-3', garajes: 'x', name: '<script>' } }).extracted, { name: null, viviendas: null, garajes: null, municipio: null, urgent: false });
+});
+
+test('41 · llamarLLM: tiempo límite, error de red y HTTP 500 → null (responde el motor local)', async () => {
+  const t0 = Date.now();
+  assert.equal(await E.llamarLLM('http://x/api/chat', {}, { fetch: () => new Promise(() => {}), timeoutMs: 150 }), null);
+  assert.ok(Date.now() - t0 < 1000);
+  assert.equal(await E.llamarLLM('http://x/api/chat', {}, { fetch: () => Promise.reject(new Error('red')) }), null);
+  assert.equal(await E.llamarLLM('http://x/api/chat', {}, { fetch: async () => ({ ok: false, status: 500, json: async () => ({}) }) }), null);
+  assert.equal(await E.llamarLLM('', {}), null);
+  const ok = await E.llamarLLM('http://x/api/chat', { message: 'hola' }, { fetch: async (u, init) => { assert.equal(init.method, 'POST'); return { ok: true, json: async () => ({ intent: 'saludo', reply: '', extracted: {}, action: 'none' }) }; } });
+  assert.equal(ok.intent, 'saludo');
+  const fallo = E.responder(null, 'somos 32 viviendas y 20 plazas de garaje');
+  assert.equal(fallo.fuente, 'local');
+  assert.ok(fallo.mensajes.some((m) => m.tipo === 'calculo'));
+});
+
+test('42 · debeUsarLLM y payload: no se consulta en pasos guiados ni en saludos; el estado viaja al proxy', () => {
+  assert.equal(E.debeUsarLLM(E.crearEstado(), 'hola, soy Nicolás'), false);
+  assert.equal(E.debeUsarLLM(E.crearEstado(), 'qué me cobráis por arreglar lo del portal'), true);
+  const { estado } = conversa(['32 viviendas y 20 plazas', 'quiero presupuesto']);
+  assert.equal(E.debeUsarLLM(estado, 'Ana'), false);
+  const p = E.payloadLLM({ ...E.crearEstado(), datos: { nombre: 'Nicolás' }, calc: { viviendas: 32, garajes: 20 } }, [{ de: 'yo', texto: 'hola' }], '¿y en Mijas?');
+  assert.equal(p.state.clientName, 'Nicolás');
+  assert.match(p.state.lastCalculation.cuotas, /48,00 €/);
+  assert.deepEqual(p.history, [{ role: 'user', content: 'hola' }]);
+});
+
+test('43 · configuración del panel: precios, garaje, IVA, saludos y flujos se aplican en vivo', () => {
+  try {
+    E.aplicarConfig({ calculadora: { planes: [{ id: 'basico', precioVivienda: 1.5, minimo: 30 }], garajePlaza: 0.5, etiquetaIva: 'IVA no incluido' }, respuestas: { saludoSinNombre: '¡Hola! ¿Qué tal todo? ¿En qué te ayudo?' } });
+    const c = E.responder(null, '32 viviendas y 20 plazas').mensajes.find((m) => m.tipo === 'calculo');
+    assert.equal(c.filas[0].totalTexto, '58,00 €');
+    assert.equal(c.iva, 'IVA no incluido');
+    assert.equal(ultimoTexto(E.responder(null, 'hola')), '¡Hola! ¿Qué tal todo? ¿En qué te ayudo?');
+    E.aplicarConfig({ flujos: { urgencias: { activo: false }, presupuesto: { activo: false, emailFormSubmit: 'otro@hdmantenimiento.com' } } });
+    assert.equal(E.ENDPOINT, 'https://formsubmit.co/ajax/otro@hdmantenimiento.com');
+    const u = E.responder(null, 'urgente, se inunda el portal');
+    assert.ok(!u.mensajes.some((m) => m.estilo === 'urgente'));
+    assert.match(ultimoTexto(u), /hablar directamente con Hernán/);
+    assert.equal(E.responder(null, { accion: 'presupuesto' }).estado.flujo, null);
+  } finally { E.aplicarConfig(null); }
+  assert.equal(E.calcularCuotas(32, 20)[0].totalTexto, '48,00 €');
+  assert.equal(E.ENDPOINT, 'https://formsubmit.co/ajax/info@hdmantenimiento.com');
+});

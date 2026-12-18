@@ -1,19 +1,159 @@
 <!doctype html>
-<html lang="es" data-titulo="{EMPRESA} · Mantenimiento y arreglo de fincas y comunidades en {ZONA}">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HD · Mantenimiento y arreglo de fincas y comunidades en Málaga y alrededores</title>
-<meta name="description" content="Mantenimiento y arreglos para comunidades de propietarios y administradores de fincas. Un único interlocutor, presupuesto por escrito y parte con fotos de cada trabajo.">
-<link rel="preload" href="fonts/Sora.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/estilo.css">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><meta name="theme-color" content="#12263F">
-<link rel="stylesheet" href="css/chatbot.css">
+<title>HD Mantenimiento · Mantenimiento de comunidades en Málaga</title>
+<meta name="description" content="Mantenimiento de comunidades en Málaga y reparaciones de fincas. Un único mantenedor con presupuesto escrito, parte con fotos y QR. Pide presupuesto.">
+<link rel="canonical" href="https://hdmantenimiento.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="HD Mantenimiento">
+<meta property="og:title" content="HD Mantenimiento · Mantenimiento de comunidades en Málaga">
+<meta property="og:description" content="Mantenimiento de comunidades en Málaga y reparaciones de fincas. Un único mantenedor con presupuesto escrito, parte con fotos y QR. Pide presupuesto.">
+<meta property="og:url" content="https://hdmantenimiento.com/">
+<meta property="og:image" content="https://hdmantenimiento.com/img/og-hd-mantenimiento.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HD Mantenimiento · Mantenimiento y reparaciones de comunidades en Málaga">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HD Mantenimiento · Mantenimiento de comunidades en Málaga">
+<meta name="twitter:description" content="Mantenimiento de comunidades en Málaga y reparaciones de fincas. Un único mantenedor con presupuesto escrito, parte con fotos y QR. Pide presupuesto.">
+<meta name="twitter:image" content="https://hdmantenimiento.com/img/og-hd-mantenimiento.png">
+<link rel="preload" href="fonts/Sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.min.css">
+<link rel="stylesheet" href="css/chatbot.min.css">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#12263F">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "name": "HD Mantenimiento",
+  "url": "https://hdmantenimiento.com/",
+  "logo": "https://hdmantenimiento.com/img/icono-512.png",
+  "image": "https://hdmantenimiento.com/img/og-hd-mantenimiento.png",
+  "telephone": "+34 605 455 659",
+  "email": "info@hdmantenimiento.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Calle Aly 8, bajo derecha",
+    "addressCountry": "ES"
+  },
+  "openingHours": "Mo-Fr 08:00-20:00",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "08:00",
+      "closes": "20:00"
+    }
+  ],
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Málaga"
+    },
+    {
+      "@type": "City",
+      "name": "Torremolinos"
+    },
+    {
+      "@type": "City",
+      "name": "Benalmádena"
+    },
+    {
+      "@type": "City",
+      "name": "Fuengirola"
+    },
+    {
+      "@type": "City",
+      "name": "Mijas"
+    },
+    {
+      "@type": "City",
+      "name": "Rincón de la Victoria"
+    },
+    {
+      "@type": "City",
+      "name": "Alhaurín de la Torre"
+    }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/mantenimientohd"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cómo aviso de una avería en la comunidad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Por WhatsApp, por teléfono, con el formulario de esta web o, si tu comunidad tiene el QR en el portal, escaneándolo y adjuntando una foto."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Hay presupuesto antes de empezar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Ningún trabajo se ejecuta sin un presupuesto por escrito aceptado por la comunidad o su administrador."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Quién paga y a nombre de quién va la factura?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La factura va a nombre de la comunidad de propietarios, con el trabajo desglosado, para que el administrador pueda presentarla en junta."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Podéis trabajar con varias comunidades del mismo administrador?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí: un único contacto para todas las comunidades de la cartera, con el historial de cada edificio."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Los vecinos tienen que instalar una app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Escanean el QR del portal con la cámara del móvil y rellenan el aviso desde el navegador."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Atendéis urgencias?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Urgencias: sábados de 9:00 a 14:00, y 24 h solo en Premium. Salida fuera de horario: 80 € en Básico y Estándar, incluida en Premium."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header class="cabecera">
   <div class="contenedor cab-fila">
     <a class="logo" href="#inicio" aria-label="Inicio">
-      <img src="img/ligadura-horizontal-negativo.svg" alt="HD · Mantenimiento y reformas" width="150" height="44">
+      <img src="img/ligadura-horizontal-negativo.svg" alt="HD Mantenimiento · Mantenimiento y reparaciones de comunidades en Málaga" width="150" height="44">
     </a>
     <button class="menu-btn" aria-expanded="false" aria-label="Abrir menú"><svg class="ico"><use href="#i-menu"/></svg></button>
     <nav class="nav" aria-label="Principal">
@@ -21,7 +161,7 @@
       <a href="#planes">Planes</a>
       <a href="#vecinos">Vecinos</a>
       <a href="propietarios.html">Propietarios</a>
-      <a href="#como-trabajamos">Cómo trabajamos</a>
+      <a href="#como-trabajamos">Administradores de fincas</a>
       <a href="#zona">Zona</a>
       <a href="#faq">Preguntas</a>
       <a class="btn btn-prim" href="#presupuesto">Pedir presupuesto</a>
@@ -38,12 +178,12 @@
   <div class="contenedor hero-grid">
     <div class="hero-texto">
       <span class="etiqueta">Para comunidades y administradores</span>
-      <h1>Un solo contacto para el <em>manten<span class="ste">i</span>miento</em> y los arreglos de tu comunidad.</h1>
+      <h1>Tu mantenedor de comunidades para el <em>manten<span class="ste">i</span>miento</em> y las reparaciones en Málaga.</h1>
       <p class="hero-zona"><svg class="ico"><use href="#i-pin"/></svg> Comunidades y fincas en <b data-cfg="ZONA">Málaga y alrededores</b></p>
-      <p class="sub">Fontanería, electricidad, cerrajería, albañilería y pintura en zonas comunes. Una sola llamada o un WhatsApp, presupuesto por escrito, parte con fotos y factura a nombre de la comunidad.</p>
+      <p class="sub">En HD Mantenimiento nos encargamos del mantenimiento de comunidades en Málaga y de las reparaciones de comunidades de propietarios: fontanería, electricidad, cerrajería, albañilería y pintura. Una sola llamada o un WhatsApp para el presidente o el administrador de fincas, con presupuesto por escrito, parte con fotos y factura a nombre de la comunidad.</p>
       <div class="hero-botones">
-        <a class="btn btn-wa" data-cfg-href="wa" href="#presupuesto"><svg class="ico"><use href="#i-chat"/></svg><span>Escribir por WhatsApp<small data-cfg="WHATSAPP">605 455 659</small></span></a>
-        <a class="btn btn-tel" data-cfg-href="tel" href="#presupuesto"><svg class="ico"><use href="#i-phone"/></svg><span>Llamar ahora<small data-cfg="TELEFONO">605 455 659</small></span></a>
+        <a class="btn btn-wa" data-cfg-href="wa" href="#presupuesto"><svg class="ico"><use href="#i-chat"/></svg><span>Escribir por WhatsApp<small data-cfg="WHATSAPP">+34 605 455 659</small></span></a>
+        <a class="btn btn-tel" data-cfg-href="tel" href="#presupuesto"><svg class="ico"><use href="#i-phone"/></svg><span>Llamar ahora<small data-cfg="TELEFONO">+34 605 455 659</small></span></a>
       </div>
       <ul class="hero-puntos">
         <li><svg class="ico"><use href="#i-check"/></svg>Presupuesto antes de empezar</li>
@@ -53,7 +193,7 @@
     </div>
     <div class="hero-visual">
       <div class="hero-video" id="hero-video-caja">
-        <video id="hero-video" muted playsinline preload="auto" poster="media/poster-1280x720.jpg" aria-label="Animación del logotipo de HD: una pala clavada en el suelo que gira y se convierte en el logo HD, Mantenimiento y reformas" width="1280" height="720">
+        <video id="hero-video" muted playsinline preload="metadata" poster="media/poster-1280x720.webp" aria-label="Animación del logotipo de HD Mantenimiento: una pala clavada en el suelo que gira y se convierte en el logotipo de HD Mantenimiento" width="1280" height="720">
           <source src="media/hd-hero-720x720.mp4" type="video/mp4" media="(max-width: 899px)">
           <source src="media/hd-hero-1280x720.mp4" type="video/mp4">
         </video>
@@ -225,7 +365,20 @@
       </figure>
       <div class="mapa-lista">
         <h3>Municipios que cubrimos</h3>
-        <ul class="lista-mun" id="lista-mun" data-cfg-municipios></ul>
+        <ul class="lista-mun" id="lista-mun" data-cfg-municipios>
+          <li class="mun-link"><a href="mantenimiento-comunidades-malaga.html">Málaga</a></li>
+          <li class="mun-link"><a href="mantenimiento-comunidades-torremolinos.html">Torremolinos</a></li>
+          <li class="mun-link"><a href="mantenimiento-comunidades-benalmadena.html">Benalmádena</a></li>
+          <li class="mun-link"><a href="mantenimiento-comunidades-fuengirola.html">Fuengirola</a></li>
+          <li class="mun-link"><a href="mantenimiento-comunidades-mijas.html">Mijas</a></li>
+          <li class="mun-link"><a href="mantenimiento-comunidades-rincon-de-la-victoria.html">Rincón de la Victoria</a></li>
+          <li class="mun-link"><a href="mantenimiento-comunidades-alhaurin-de-la-torre.html">Alhaurín de la Torre</a></li>
+          <li>Alhaurín el Grande</li>
+          <li>Cártama</li>
+          <li>Almogía</li>
+          <li>Casabermeja</li>
+          <li>Totalán</li>
+        </ul>
         <p class="mapa-nota">¿Tu comunidad está en el entorno y no aparece? Escríbenos y lo vemos.</p>
         <a class="btn btn-prim" href="#presupuesto">Pedir presupuesto <svg class="ico"><use href="#i-arrow"/></svg></a>
       </div>
@@ -256,10 +409,10 @@
       <h2>Cuéntanos qué necesita tu comunidad.</h2>
       <p style="color:var(--suave);font-size:1.08rem">Rellena el formulario y te contestamos en menos de 24 h laborables. También puedes escribirnos directamente.</p>
       <ul class="contacto-lista">
-        <li><svg class="ico"><use href="#i-chat"/></svg><span><a data-cfg-href="wa" href="#presupuesto" data-cfg="WHATSAPP">605 455 659</a><small>WhatsApp</small></span></li>
-        <li><svg class="ico"><use href="#i-phone"/></svg><span><a data-cfg-href="tel" href="#presupuesto" data-cfg="TELEFONO">605 455 659</a><small>Teléfono</small></span></li>
+        <li><svg class="ico"><use href="#i-chat"/></svg><span><a data-cfg-href="wa" href="#presupuesto" data-cfg="WHATSAPP">+34 605 455 659</a><small>WhatsApp</small></span></li>
+        <li><svg class="ico"><use href="#i-phone"/></svg><span><a data-cfg-href="tel" href="#presupuesto" data-cfg="TELEFONO">+34 605 455 659</a><small>Teléfono</small></span></li>
         <li><svg class="ico"><use href="#i-mail"/></svg><span><a data-cfg-href="mail" href="#presupuesto" data-cfg="EMAIL">info@hdmantenimiento.com</a><small>Correo</small></span></li>
-        <li><svg class="ico"><use href="#i-pin"/></svg><span><span data-cfg="DIRECCION">Calle Ali 8.2, bajo derecha</span><small>Dirección</small></span></li>
+        <li><svg class="ico"><use href="#i-pin"/></svg><span><span data-cfg="DIRECCION">Calle Aly 8, bajo derecha</span><small>Dirección</small></span></li>
         <li><svg class="ico"><use href="#i-clock"/></svg><span><span data-cfg="HORARIO">Avisos de lunes a viernes de 8:00 a 20:00 — el QR recoge avisos las 24 h. Trabajos de 8:00 a 18:00.</span><small>Horario</small></span></li>
         <li><svg class="ico"><use href="#i-bolt"/></svg><span><span data-cfg="URGENCIAS">Urgencias: sábados de 9:00 a 14:00, y 24 h solo en Premium. Salida fuera de horario: 80 € en Básico y Estándar, incluida en Premium.</span><small>Urgencias · <a href="#planes">ver planes</a></small></span></li>
       </ul>
@@ -298,22 +451,37 @@
   <div class="contenedor">
     <div class="pie-grid">
       <div>
-        <a class="logo" href="#inicio"><img src="img/ligadura-horizontal-negativo.svg" alt="HD · Mantenimiento y reformas" width="150" height="44"></a>
-        <p style="margin-top:14px;max-width:330px">Mantenimiento y arreglo de fincas y comunidades de propietarios en <span data-cfg="ZONA">Málaga y alrededores</span>.</p>
+        <a class="logo" href="#inicio"><img src="img/ligadura-horizontal-negativo.svg" alt="HD Mantenimiento · Mantenimiento y reparaciones de comunidades en Málaga" width="150" height="44" loading="lazy" decoding="async"></a>
+        <p style="margin-top:14px;max-width:330px"><b>HD Mantenimiento</b> · Mantenimiento y reparaciones de fincas y comunidades de propietarios en <span data-cfg="ZONA">Málaga y alrededores</span>.</p>
       </div>
-      <div><h4>Contacto</h4><ul>
-        <li><a data-cfg-href="tel" href="#presupuesto" data-cfg="TELEFONO">605 455 659</a></li>
-        <li><a data-cfg-href="mail" href="#presupuesto" data-cfg="EMAIL">info@hdmantenimiento.com</a></li>
-        <li data-cfg="DIRECCION">Calle Ali 8.2, bajo derecha</li>
+      <div><p class="pie-tit">Contacto</p><ul>
+        <li><a data-cfg-href="tel" href="tel:+34605455659" data-cfg="TELEFONO">+34 605 455 659</a></li>
+        <li><a data-cfg-href="mail" href="mailto:info@hdmantenimiento.com" data-cfg="EMAIL">info@hdmantenimiento.com</a></li>
+        <li data-cfg="DIRECCION">Calle Aly 8, bajo derecha</li>
         <li data-cfg="HORARIO">Avisos de lunes a viernes de 8:00 a 20:00 — el QR recoge avisos las 24 h. Trabajos de 8:00 a 18:00.</li>
         <li data-cfg="URGENCIAS">Urgencias: sábados de 9:00 a 14:00, y 24 h solo en Premium. Salida fuera de horario: 80 € en Básico y Estándar, incluida en Premium.</li>
-        <li><a data-cfg-instagram href="#" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a data-cfg-instagram href="https://www.instagram.com/mantenimientohd" target="_blank" rel="noopener">Instagram (@mantenimientohd)</a></li>
       </ul></div>
-      <div><h4>La web</h4><ul>
-        <li><a href="#servicios">Servicios</a></li><li><a href="#planes">Planes</a></li><li><a href="#vecinos">Presidentes y vecinos</a></li><li><a href="propietarios.html">Servicio para propietarios</a></li><li><a href="incidencias/">Demo de incidencias</a></li>
+      <div><p class="pie-tit">La web</p><ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#planes">Planes</a></li>
+        <li><a href="#como-trabajamos">Administradores de fincas</a></li>
+        <li><a href="propietarios.html">Propietarios</a></li>
+        <li><a href="#presupuesto">Contacto y presupuesto</a></li>
+        <li><a href="incidencias/">Demo de incidencias</a></li>
       </ul></div>
-      <div><h4>Legal</h4><ul>
-        <li><a href="aviso-legal.html">Aviso legal</a></li><li><a href="privacidad.html">Política de privacidad</a></li><li><a href="cookies.html">Cookies</a></li>
+      <div><p class="pie-tit">Municipios y legal</p><ul>
+        <li><a href="mantenimiento-comunidades-malaga.html">Málaga</a></li>
+        <li><a href="mantenimiento-comunidades-torremolinos.html">Torremolinos</a></li>
+        <li><a href="mantenimiento-comunidades-benalmadena.html">Benalmádena</a></li>
+        <li><a href="mantenimiento-comunidades-fuengirola.html">Fuengirola</a></li>
+        <li><a href="mantenimiento-comunidades-mijas.html">Mijas</a></li>
+        <li><a href="mantenimiento-comunidades-rincon-de-la-victoria.html">Rincón de la Victoria</a></li>
+        <li><a href="mantenimiento-comunidades-alhaurin-de-la-torre.html">Alhaurín de la Torre</a></li>
+        <li><a href="aviso-legal.html">Aviso legal</a></li>
+        <li><a href="privacidad.html">Política de privacidad</a></li>
+        <li><a href="cookies.html">Cookies</a></li>
       </ul></div>
     </div>
     <div class="pie-legal"><span>© <span id="anio">2026</span> HD Mantenimiento · <span data-cfg="TITULAR">Hernán Durruty</span> · NIF <span data-cfg="NIF">Z3295333J</span></span><span>hdmantenimiento.com</span></div>
@@ -325,14 +493,14 @@
   <a class="btn btn-tel" data-cfg-href="tel" href="#presupuesto"><svg class="ico"><use href="#i-phone"/></svg>Llamar</a>
 </div>
 
-<script src="js/config.js"></script>
-<script src="js/iconos.js"></script>
-<script src="js/comun.js"></script>
-<script src="js/qr.js"></script>
-<script src="js/mapa-datos.js"></script>
-<script src="js/mapa.js"></script>
-<script src="js/principal.js"></script>
-<script src="js/chatbot-engine.js" defer></script>
-<script src="js/chatbot-ui.js" defer></script>
+<script src="js/config.min.js" defer></script>
+<script src="js/iconos.min.js" defer></script>
+<script src="js/comun.min.js" defer></script>
+<script src="js/qr.min.js" defer></script>
+<script src="js/mapa-datos.min.js" defer></script>
+<script src="js/mapa.min.js" defer></script>
+<script src="js/principal.min.js" defer></script>
+<script src="js/chatbot-engine.min.js" defer></script>
+<script src="js/chatbot-ui.min.js" defer></script>
 </body>
 </html>

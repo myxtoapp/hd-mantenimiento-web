@@ -1,6 +1,9 @@
 /* HD Mantenimiento · Asistente web (interfaz)
    Necesita js/chatbot-engine.js cargado antes. Sin dependencias externas.
-   Guarda la conversación en sessionStorage para mantenerla entre páginas. */
+   - Capa LLM opcional: window.HD_CHATBOT_CONFIG.llmEndpoint (en local se detecta http://127.0.0.1:8788/api/chat).
+     Si no hay proxy o falla, responde el motor local. Las cifras (calculadora) las calcula siempre el motor.
+   - Configuración pública editable desde el panel (GET /api/config).
+   - Guarda la conversación y el nombre del cliente en sessionStorage. */
 (function () {
   'use strict';
   var E = window.HDChatEngine;
@@ -11,8 +14,33 @@
   var aqui = location.href.split('#')[0].split('?')[0];
   var EN_PORTADA = aqui === RAIZ || aqui === RAIZ + 'index.html';
   var CTX = { raiz: RAIZ, enPortada: EN_PORTADA };
-  var CLAVE = 'hd_asistente_v1';
+  var CLAVE = 'hd_asistente_v1', CLAVE_NOMBRE = 'hd_asistente_nombre', CLAVE_CFG = 'hd_asistente_cfg';
   var MAX_HIST = 120;
+
+  /* ---------- endpoints (proxy LLM + configuración pública) ---------- */
+  var CONF = window.HD_CHATBOT_CONFIG || {};
+  var LOCAL = /^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname);
+  var PROXY_LOCAL = 'http://127.0.0.1:8788';
+  var LLM_URL = CONF.llmEndpoint || (LOCAL ? PROXY_LOCAL + '/api/chat' : '');
+  var CFG_URL = CONF.configEndpoint || (CONF.llmEndpoint ? CONF.llmEndpoint.replace(/\/api\/chat\/?$/, '/api/config') : (LOCAL ? PROXY_LOCAL + '/api/config' : ''));
+  var llmDisponible = !!LLM_URL;
+
+  try { var cfgGuardada = JSON.parse(sessionStorage.getItem(CLAVE_CFG) || 'null'); if (cfgGuardada) E.aplicarConfig(cfgGuardada); } catch (err) { /* nada */ }
+  function cargarConfigRemota() {
+    if (!CFG_URL || !window.fetch) return;
+    var ctl = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ctl) ctl.abort(); }, 3500);
+    fetch(CFG_URL, { headers: { Accept: 'application/json' }, signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (cfg) {
+        clearTimeout(t);
+        if (!cfg || typeof cfg !== 'object') return;
+        E.aplicarConfig(cfg);
+        llmDisponible = !!LLM_URL && cfg.llmEnabled !== false;
+        try { sessionStorage.setItem(CLAVE_CFG, JSON.stringify(cfg)); } catch (err) { /* nada */ }
+      })
+      .catch(function () { clearTimeout(t); });
+  }
+  cargarConfigRemota();
 
   var ICO = {
     chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5v-8Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="8.5" cy="9.6" r="1.2" fill="currentColor"/><circle cx="12" cy="9.6" r="1.2" fill="currentColor"/><circle cx="15.5" cy="9.6" r="1.2" fill="currentColor"/></svg>',
@@ -25,12 +53,18 @@
   /* ---------- estado y persistencia ---------- */
   var mem = cargar();
   function cargar() {
-    try { var j = JSON.parse(sessionStorage.getItem(CLAVE) || 'null'); if (j && j.estado && Array.isArray(j.hist)) return j; } catch (err) { /* sin sessionStorage */ }
-    return { estado: E.crearEstado(), hist: [], abierto: false, chips: [] };
+    var m = null;
+    try { var j = JSON.parse(sessionStorage.getItem(CLAVE) || 'null'); if (j && j.estado && Array.isArray(j.hist)) m = j; } catch (err) { /* sin sessionStorage */ }
+    m = m || { estado: E.crearEstado(), hist: [], abierto: false, chips: [] };
+    try { var nom = sessionStorage.getItem(CLAVE_NOMBRE); if (nom && !m.estado.datos.nombre) m.estado.datos.nombre = nom; } catch (err) { /* nada */ }
+    return m;
   }
   function guardar() {
     if (mem.hist.length > MAX_HIST) mem.hist = mem.hist.slice(-MAX_HIST);
-    try { sessionStorage.setItem(CLAVE, JSON.stringify(mem)); } catch (err) { /* lleno o bloqueado */ }
+    try {
+      sessionStorage.setItem(CLAVE, JSON.stringify(mem));
+      if (mem.estado.datos && mem.estado.datos.nombre) sessionStorage.setItem(CLAVE_NOMBRE, mem.estado.datos.nombre);
+    } catch (err) { /* lleno o bloqueado */ }
   }
 
   /* ---------- DOM ---------- */
@@ -53,14 +87,13 @@
       '<form class="hdc-form" autocomplete="off"><label class="hdc-sr" for="hdc-input">Escribe tu mensaje</label>' +
         '<input id="hdc-input" class="hdc-input" type="text" maxlength="600" placeholder="Escribe tu pregunta…" enterkeyhint="send">' +
         '<button type="submit" class="hdc-enviar" aria-label="Enviar mensaje">' + ICO.send + '</button></form>' +
-      '<p class="hdc-pie">Respuestas automáticas. Urgencias: <a href="tel:+34605455659">605 455 659</a></p>' +
+      '<p class="hdc-pie">Respuestas automáticas. Urgencias: <a class="hdc-tel-pie" href="tel:+34605455659">605 455 659</a></p>' +
     '</section>';
   document.body.appendChild(raiz);
 
   var lanzador = raiz.querySelector('.hdc-lanzador'), panel = raiz.querySelector('.hdc-panel'), log = raiz.querySelector('.hdc-log'),
       chipsBox = raiz.querySelector('.hdc-chips'), form = raiz.querySelector('.hdc-form'), input = raiz.querySelector('.hdc-input');
 
-  /* que no tape la barra inferior de WhatsApp/Llamar en el móvil */
   function ajustarBarra() {
     var b = document.querySelector('.barra-movil'), h = 0;
     if (b && getComputedStyle(b).display !== 'none') h = Math.ceil(b.getBoundingClientRect().height);
@@ -87,7 +120,8 @@
 
   function pintar(item) {
     var m = item.m, fila = el('div', 'hdc-fila hdc-' + (item.de === 'yo' ? 'yo' : 'bot'));
-    var b;
+    if (item.fuente) fila.setAttribute('data-fuente', item.fuente);
+    var iva = m.iva || 'sin IVA', b;
     switch (m.tipo) {
       case 'texto': b = el('div', 'hdc-burbuja', fmt(m.texto)); break;
       case 'planes':
@@ -96,7 +130,7 @@
         m.planes.forEach(function (p) {
           var c = el('div', 'hdc-plan' + (p.destacado ? ' hdc-plan-dest' : '') + (p.elegido ? ' hdc-plan-elegido' : ''));
           c.innerHTML = (p.destacado ? '<span class="hdc-cinta">' + esc(p.destacado) + '</span>' : '') + '<h3>' + esc(p.nombre) + '</h3>' +
-            '<p class="hdc-precio"><b>' + esc(p.precio) + '</b> /vivienda al mes<small>Sin IVA · mínimo ' + esc(p.minimo) + '</small></p>' +
+            '<p class="hdc-precio"><b>' + esc(p.precio) + '</b> /vivienda al mes<small>' + esc(iva.charAt(0).toUpperCase() + iva.slice(1)) + ' · mínimo ' + esc(p.minimo) + '</small></p>' +
             '<ul>' + p.incluye.map(function (i) { return '<li>' + ICO.check + esc(i) + '</li>'; }).join('') + '</ul>';
           g.appendChild(c);
         });
@@ -108,9 +142,9 @@
         b = el('div', 'hdc-tarjeta hdc-calc');
         b.appendChild(el('div', 'hdc-calc-cab', '<span>Cuota orientativa</span><b>' + esc(m.viviendas) + ' viv.' + (m.garajes ? ' · ' + esc(m.garajes) + ' plazas' : '') + '</b>'));
         var t = el('table', 'hdc-tabla');
-        t.innerHTML = '<caption class="hdc-sr">Cuota orientativa al mes por plan, sin IVA</caption><thead><tr><th scope="col">Plan</th><th scope="col">Al mes</th></tr></thead><tbody>' +
+        t.innerHTML = '<caption class="hdc-sr">Cuota orientativa al mes por plan, ' + esc(iva) + '</caption><thead><tr><th scope="col">Plan</th><th scope="col">Al mes</th></tr></thead><tbody>' +
           m.filas.map(function (f) {
-            return '<tr' + (f.destacado ? ' class="hdc-dest"' : '') + '><th scope="row">' + esc(f.plan) + (f.destacado ? ' <em>El más elegido</em>' : '') + (f.aplicaMinimo ? '<small>Se aplica el mínimo por comunidad</small>' : '') + '</th><td><b>' + esc(f.totalTexto) + '</b><small>sin IVA</small></td></tr>';
+            return '<tr' + (f.destacado ? ' class="hdc-dest"' : '') + '><th scope="row">' + esc(f.plan) + (f.destacado ? ' <em>El más elegido</em>' : '') + (f.aplicaMinimo ? '<small>Se aplica el mínimo por comunidad</small>' : '') + '</th><td><b>' + esc(f.totalTexto) + '</b><small>' + esc(iva) + '</small></td></tr>';
           }).join('') + '</tbody>';
         b.appendChild(t);
         b.appendChild(el('p', 'hdc-nota', esc(m.nota)));
@@ -162,21 +196,37 @@
   }
   var reducir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function esperar(ms) { return new Promise(function (r) { setTimeout(r, reducir ? 0 : ms); }); }
+  function historialTexto() {
+    return mem.hist.filter(function (h) { return h.m && h.m.tipo === 'texto'; }).slice(-8).map(function (h) { return { de: h.de, texto: h.m.texto }; });
+  }
+
+  /** Respuesta del motor; para texto libre consulta antes al LLM (si está disponible). */
+  function obtenerRespuesta(entrada) {
+    var texto = typeof entrada === 'string' ? entrada : null;
+    if (texto && llmDisponible && E.debeUsarLLM(mem.estado, texto)) {
+      escribiendo(true);
+      return E.llamarLLM(LLM_URL, E.payloadLLM(mem.estado, historialTexto().slice(0, -1), texto)).then(function (llm) {
+        return E.responder(mem.estado, llm ? { texto: texto, llm: llm } : texto);
+      });
+    }
+    return Promise.resolve(E.responder(mem.estado, entrada));
+  }
 
   function enviar(entrada, etiquetaUsuario) {
     if (etiquetaUsuario) { var it = { de: 'yo', m: { tipo: 'texto', texto: etiquetaUsuario } }; mem.hist.push(it); pintar(it); bajar(); }
-    var r = E.responder(mem.estado, entrada);
-    mem.estado = r.estado; mem.chips = r.chips;
-    r.mensajes.forEach(function (m) { mem.hist.push({ de: 'bot', m: m }); });
-    guardar();
     pintarChips([]);
     cola = cola.then(function () {
-      var p = Promise.resolve();
-      r.mensajes.forEach(function (m, i) {
-        p = p.then(function () { escribiendo(true); return esperar(i === 0 ? 420 : 260); }).then(function () { escribiendo(false); pintar({ de: 'bot', m: m }); bajar(); });
+      return obtenerRespuesta(entrada).then(function (r) {
+        mem.estado = r.estado; mem.chips = r.chips;
+        r.mensajes.forEach(function (m) { mem.hist.push({ de: 'bot', m: m, fuente: r.fuente }); });
+        guardar();
+        var p = Promise.resolve();
+        r.mensajes.forEach(function (m, i) {
+          p = p.then(function () { escribiendo(true); return esperar(i === 0 ? 380 : 240); }).then(function () { escribiendo(false); pintar({ de: 'bot', m: m, fuente: r.fuente }); bajar(); });
+        });
+        return p.then(function () { escribiendo(false); pintarChips(r.chips); bajar(); });
       });
-      return p.then(function () { pintarChips(r.chips); bajar(); });
-    });
+    }).catch(function () { escribiendo(false); });
     return cola;
   }
 
@@ -204,6 +254,7 @@
 
   function reiniciar() {
     mem = { estado: E.crearEstado(), hist: [], abierto: true, chips: [] };
+    try { sessionStorage.removeItem(CLAVE_NOMBRE); } catch (err) { /* nada */ }
     log.innerHTML = ''; guardar();
     enviar({ accion: 'inicio' });
   }
@@ -227,7 +278,7 @@
     if (si) {
       if (!mem.hist.length) enviar({ accion: 'inicio' });
       bajar();
-      if (!tactil) setTimeout(function () { input.focus(); }, 30); else panel.focus && log.focus({ preventScroll: true });
+      if (!tactil) setTimeout(function () { input.focus(); }, 30); else log.focus({ preventScroll: true });
     } else { lanzador.focus({ preventScroll: true }); }
   }
   lanzador.addEventListener('click', function () { abrir(panel.hidden); });
@@ -235,10 +286,9 @@
   raiz.querySelector('.hdc-reset').addEventListener('click', reiniciar);
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !panel.hidden) { ev.preventDefault(); abrir(false); } });
 
-  /* restaurar la conversación de esta sesión */
   mem.hist.forEach(pintar);
   pintarChips(mem.chips && mem.chips.length ? mem.chips : (mem.estado.chips || []));
   if (mem.abierto) abrir(true);
 
-  window.HDChat = { abrir: function () { abrir(true); }, cerrar: function () { abrir(false); }, reiniciar: reiniciar, enviar: function (t) { abrir(true); return enviar(t, t); } };
+  window.HDChat = { abrir: function () { abrir(true); }, cerrar: function () { abrir(false); }, reiniciar: reiniciar, enviar: function (t) { abrir(true); return enviar(t, t); }, llm: function () { return { endpoint: LLM_URL, activo: llmDisponible }; } };
 })();

@@ -530,3 +530,26 @@ h2{font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.08}
 @media print{.pie-min,.cookies-banner{display:none!important}}
 .plan-elegido[hidden]{display:none}
 .plan-precio b{flex:none;white-space:nowrap;font-size:2.35rem}
+
+/* SEO local, accesibilidad móvil (>= 44 px) y enlaces de municipios */
+.btn,.btn-sm,.menu-btn,.repetir{min-height:44px}
+@media(max-width:899px){.menu-btn{min-width:44px;display:inline-flex;align-items:center;justify-content:center}}
+.pie .pie-tit{font-family:var(--titulos);font-weight:700;color:#fff;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px}
+.lista-mun li.mun-link{padding:0}
+.lista-mun li.mun-link a{display:inline-flex;align-items:center;min-height:44px;padding:7px 14px;color:inherit;text-decoration:none;border-radius:999px}
+.lista-mun li.mun-link:hover,.lista-mun li.mun-link.on{background:#12263F;color:#fff;border-color:#12263F}
+.lista-mun li.mun-link a:hover{text-decoration:none}
+.migas{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.88rem;color:#c2d4e6;margin:0 0 18px}
+.migas a{color:#f2c583;text-decoration:none}
+.migas a:hover{text-decoration:underline}
+.muni-hero{padding:48px 0 56px}
+.muni-hero h1{color:#fff;max-width:780px}
+.muni-hero .sub{font-size:1.1rem;color:#d3e0ee;max-width:680px;margin-bottom:24px}
+.muni-cta{display:flex;flex-wrap:wrap;gap:12px}
+.muni-texto{max-width:780px;font-size:1.03rem;line-height:1.7;color:var(--tinta)}
+.muni-texto p{margin-bottom:1.1em}
+.muni-otras{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.muni-otras a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:#fff;border:1px solid var(--linea);color:var(--azul);font-weight:600;text-decoration:none;font-size:.94rem;transition:background .15s,color .15s,border-color .15s}
+.muni-otras a:hover{background:var(--azul);color:#fff;border-color:var(--azul)}
+.muni-otras a.actual{background:var(--azul);color:#fff;border-color:var(--azul)}
+@media(max-width:899px){.nav a{min-height:44px;display:flex;align-items:center}.pie a{display:inline-flex;align-items:center;min-height:36px}}

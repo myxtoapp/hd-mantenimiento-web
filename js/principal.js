@@ -18,7 +18,7 @@
     if (v) {
       var rep = document.getElementById('hero-repetir'), cuadrado = window.matchMedia('(max-width: 899px)');
       var reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      function poster() { v.setAttribute('poster', cuadrado.matches ? 'media/poster-720x720.jpg' : 'media/poster-1280x720.jpg'); }
+      function poster() { v.setAttribute('poster', cuadrado.matches ? 'media/poster-720x720.webp' : 'media/poster-1280x720.webp'); }
       poster(); cuadrado.addEventListener && cuadrado.addEventListener('change', poster);
       if (reducir) { v.removeAttribute('autoplay'); v.preload = 'none'; v.pause(); }
       else {
