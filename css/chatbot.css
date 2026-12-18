@@ -114,3 +114,10 @@
 /* respuestas entendidas por la capa de lenguaje (sin cambio visual; útil para depurar) */
 .hdc-fila[data-fuente="llm"] .hdc-burbuja{border-left:3px solid transparent}
 .hdc-input:disabled{background:#f4f6f9}
+
+/* Aviso de cookies visible: el asistente se coloca por encima (--hdc-cookies lo mide js/chatbot-ui.js) para que no tape el chat ni el botón de abrir. */
+.hdc{--hdc-cookies:0px}
+.hdc-lanzador{bottom:max(calc(20px + var(--hdc-barra)),var(--hdc-cookies))}
+.hdc-panel{bottom:max(20px,var(--hdc-cookies));height:min(680px,calc(100vh - 110px),calc(100vh - 40px - var(--hdc-cookies)))}
+@media (max-width:899px){.hdc-lanzador{bottom:max(calc(12px + var(--hdc-barra)),var(--hdc-cookies))}}
+@media (max-width:599px){.hdc-panel{bottom:var(--hdc-cookies);height:auto}}

@@ -916,6 +916,30 @@
   /* ============================ ENTRADA PRINCIPAL ============================ */
   var ACC_FLUJO = { rol: 1, tipo: 1, detalle_previo: 1 };
 
+
+  /** En el resumen: ¿el texto pide enviar la solicitud/ficha? (sin negación) */
+  function pideEnviarResumen(n) {
+    if (!n || /^(no|ni)\b/.test(n) || /\b(no|nunca|tampoco|todavia no|aun no|espera|esperate)\b.*\b(envi|mand)/.test(n)) return false;
+    var m = /^(?:(?:si|vale|ok|okey|claro|perfecto|venga|adelante|dale|por favor|pues|bueno)\s+)*(?:(?:quiero|queria|quisiera|puedes|podrias|puede|podemos)\s+)?(?:me\s+)?(enviar|envia|enviarla|enviarlo|enviala|envialo|envialas|envialos|enviamela|enviamelo|enviad|enviadla|enviadlo|mandar|manda|mandala|mandalo|mandad|mandadla|mandadlo|reenviar)(?:\s+(?:la|el|mi|esta|este|ya|todo))*?(?:\s+(solicitud|ficha|resumen|aviso|formulario|datos|mensaje))?(?:\s+(?:ya|por favor|gracias|ahora))*$/;
+    var x = n.match(m);
+    if (!x) return false;
+    var v = x[1];
+    if (!x[2] && /^(envia|manda|enviad|mandad|mandar)$/.test(v)) return false;
+    return true;
+  }
+
+  function chipsResumen(f) {
+    var urg = f && f.tipo === 'urgencia';
+    return [{ etiqueta: urg ? 'Enviar aviso urgente' : 'Enviar solicitud', accion: 'enviar' }, { etiqueta: 'Corregir datos', accion: 'corregir' }, CH.cancelar];
+  }
+
+  /** Vuelve a mostrar el resumen (sin perder datos). */
+  function volverAlResumen(e, out, aviso) {
+    if (aviso) T(out, aviso);
+    e.flujo.pausado = false;
+    return resumen(e, out);
+  }
+
   /**
    * responder(estado, entrada) → { estado, mensajes, chips }
    * entrada: texto libre (string) o { accion, valor, texto }.
@@ -927,12 +951,19 @@
     var accion = null, valor = null, texto = '', llm = null;
     if (typeof entrada === 'string') texto = entrada; else if (entrada) { accion = entrada.accion || null; valor = entrada.valor == null ? null : entrada.valor; texto = entrada.texto || ''; llm = entrada.llm ? validarLLM(entrada.llm) : null; }
     texto = String(texto).slice(0, 1000);
+    var enResumen = !!(e.flujo && e.flujo.paso === 'resumen');
     procesar(e, out, accion, valor, texto, accion ? null : llm);
+    // Tras otra pregunta en el resumen: se conserva la solicitud y se ofrece enviarla o corregirla.
+    if (enResumen && e.flujo && e.flujo.paso === 'resumen' && !out.enviarSolicitud) {
+      e.flujo.pausado = false;
+      var cr = chipsResumen(e.flujo);
+      out.chips = cr.concat(out.chips.filter(function (c) { return !cr.some(function (k) { return k.etiqueta === c.etiqueta; }); })).slice(0, 8);
+    }
     if (!out.chips.length) out.chips = chipsInicio();
     if (e.flujo && e.flujo.pausado && e.flujo.paso !== 'resumen' && !out.chips.some(function (c) { return c.accion === 'continuar'; })) out.chips = [CH.seguir].concat(out.chips).slice(0, 8);
     e.chips = out.chips;
     if (e.datos && e.datos.nombre) e.nombreCliente = e.datos.nombre;
-    return { estado: e, mensajes: out.msgs, chips: out.chips, fuente: out.fuente || 'local' };
+    return { estado: e, mensajes: out.msgs, chips: out.chips, fuente: out.fuente || 'local', enviarSolicitud: !!out.enviarSolicitud };
   }
 
   function procesar(e, out, accion, valor, texto, llm) {
@@ -961,6 +992,7 @@
       T(out, 'Hecho, lo dejamos aquí. ¿Te ayudo con otra cosa?');
       out.chips = chipsInicio(); return;
     }
+    if (accion === 'continuar' && e.flujo && e.flujo.paso === 'resumen') return volverAlResumen(e, out, 'Aquí tienes otra vez tu solicitud.');
     if (accion === 'continuar' && e.flujo) { e.flujo.pausado = false; T(out, 'Seguimos con tu solicitud.'); return siguientePaso(e, out); }
     if (accion === 'corregir' && e.flujo) {
       var dd = e.flujo.datos, keep = { servicio: dd.servicio, servicioId: dd.servicioId, viviendas: dd.viviendas, garajes: dd.garajes };
@@ -976,7 +1008,16 @@
       if (!saltaFuera) return procesarPaso(e, out, accion, valor, texto);
       e.flujo.pausado = true;
     } else if (e.flujo && e.flujo.paso === 'resumen' && !accion && n) {
-      e.flujo.pausado = true;
+      if (pideEnviarResumen(n)) {
+        if (pasoPendiente(e.flujo)) { T(out, 'Antes de enviarla necesito completar algún dato.'); e.flujo.pausado = false; return siguientePaso(e, out); }
+        e.flujo.pausado = false;
+        out.enviarSolicitud = true;
+        out.chips = chipsResumen(e.flujo);
+        return;
+      }
+      if (/^(ver |mostrar |repite |repetir |volver a |vuelve a )?(el |mi |la )?(resumen|solicitud|ficha)$/.test(n) || /^(volver|vuelve)( al| a la| a mi)? (resumen|solicitud|ficha)$/.test(n)) return volverAlResumen(e, out, 'Aquí tienes otra vez tu solicitud.');
+      // otra pregunta: se responde con normalidad y al final se vuelven a ofrecer las opciones del resumen
+      e.flujo.pausado = false;
     }
 
     // --- acciones de botones/chips
@@ -1005,7 +1046,13 @@
       case 'faq': return KB.faqs[valor] ? rFaq(e, out, valor) : rFallback(e, out);
       case 'si': return contestarSi(e, out);
       case 'no': return contestarNo(e, out);
-      case 'enviar': T(out, 'Para enviar, pulsa el botón «Enviar solicitud» del resumen.'); return;
+      case 'enviar':
+        if (e.flujo && e.flujo.paso === 'resumen') {
+          if (pasoPendiente(e.flujo)) { T(out, 'Antes de enviarla necesito completar algún dato.'); e.flujo.pausado = false; return siguientePaso(e, out); }
+          e.flujo.pausado = false; out.enviarSolicitud = true; out.chips = chipsResumen(e.flujo); return;
+        }
+        if (e.flujo) { T(out, 'Todavía faltan datos de tu solicitud. Seguimos:'); e.flujo.pausado = false; return siguientePaso(e, out); }
+        T(out, 'Para enviar una solicitud, primero la preparamos juntos. ¿Empezamos?'); out.chips = [CH.pres]; return;
     }
 
     // --- texto libre

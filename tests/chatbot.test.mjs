@@ -439,3 +439,71 @@ test('43 · configuración del panel: precios, garaje, IVA, saludos y flujos se 
   assert.equal(E.calcularCuotas(32, 20)[0].totalTexto, '48,00 €');
   assert.equal(E.ENDPOINT, 'https://formsubmit.co/ajax/info@hdmantenimiento.com');
 });
+
+// ---- Resumen de la solicitud: envío escrito y aviso de cookies (corrección 18/12/2026) ----
+function hastaResumen(extra = []) {
+  return conversa([{ accion: 'presupuesto' }, 'Ana', 'Administrador', '600000000', 'Málaga', 'fontanería', 'fuga en el portal', ...extra]);
+}
+
+test('44 · en el resumen, pedir por escrito que se envíe marca el envío y conserva los datos', () => {
+  const base = hastaResumen();
+  assert.equal(base.estado.flujo.paso, 'resumen');
+  for (const t of ['enviar', 'envíalo', 'sí, envíalo', 'manda la ficha', 'enviar la ficha', 'Enviar solicitud', 'quiero enviar la solicitud', 'mandar solicitud', 'envíala', 'vale, envíalo']) {
+    const r = E.responder(base.estado, t);
+    assert.equal(r.enviarSolicitud, true, t);
+    assert.equal(r.estado.flujo.paso, 'resumen', t);
+    assert.equal(r.estado.flujo.datos.telefono, '600 000 000', t);
+    assert.equal(r.estado.flujo.datos.nombre, 'Ana', t);
+    assert.ok(!/No estoy seguro/.test(textoDe(r.mensajes)), t);
+  }
+  assert.equal(E.responder(base.estado, { accion: 'enviar' }).enviarSolicitud, true);
+});
+
+test('45 · en el resumen, otra pregunta se responde y siguen disponibles «Enviar solicitud» y «Corregir datos»', () => {
+  const base = hastaResumen();
+  for (const t of ['¿cuánto cuesta el plan básico?', 'no la envíes', 'hola', 'asdfgh qwerty']) {
+    const r = E.responder(base.estado, t);
+    assert.ok(!r.enviarSolicitud, t);
+    assert.equal(r.estado.flujo.paso, 'resumen', t);
+    assert.equal(r.estado.flujo.datos.telefono, '600 000 000', t);
+    assert.ok(!r.estado.flujo.pausado, t);
+    const et = r.chips.map((c) => c.etiqueta);
+    assert.ok(et.includes('Enviar solicitud') && et.includes('Corregir datos'), t + ' → ' + et.join(','));
+  }
+  const p = E.responder(base.estado, '¿cuánto cuesta el plan básico?');
+  assert.match(textoDe(p.mensajes), /Básico/);
+  // después de preguntar, «enviar» sigue enviando
+  const e2 = E.responder(p.estado, 'enviar');
+  assert.equal(e2.enviarSolicitud, true);
+  assert.equal(e2.estado.flujo.datos.telefono, '600 000 000');
+  // «resumen» vuelve a mostrar la ficha
+  const v = E.responder(p.estado, 'resumen');
+  assert.ok(v.mensajes.some((m) => m.tipo === 'resumen'));
+});
+
+test('46 · tras enviar, repetir «enviar» no vuelve a enviar; con datos incompletos no se envía', () => {
+  const base = hastaResumen();
+  const ok = E.responder(base.estado, { accion: 'envio_ok' });
+  assert.equal(ok.estado.flujo, null);
+  assert.ok(!E.responder(ok.estado, 'enviar').enviarSolicitud);
+  assert.ok(!E.responder(null, 'enviar').enviarSolicitud);
+  const incompleto = JSON.parse(JSON.stringify(base.estado));
+  delete incompleto.flujo.datos.telefono;
+  const r = E.responder(incompleto, 'enviar');
+  assert.ok(!r.enviarSolicitud);
+  assert.equal(r.estado.flujo.paso, 'contacto');
+});
+
+test('47 · el aviso de cookies no tapa el asistente y las versiones minificadas están al día', () => {
+  const css = readFileSync(path.join(RAIZ, 'css/chatbot.css'), 'utf8');
+  const cssMin = readFileSync(path.join(RAIZ, 'css/chatbot.min.css'), 'utf8');
+  assert.match(css, /--hdc-cookies/);
+  assert.match(cssMin, /--hdc-cookies/);
+  const ui = readFileSync(path.join(RAIZ, 'js/chatbot-ui.js'), 'utf8');
+  const uiMin = readFileSync(path.join(RAIZ, 'js/chatbot-ui.min.js'), 'utf8');
+  assert.match(ui, /--hdc-cookies/);
+  assert.match(uiMin, /--hdc-cookies/);
+  assert.match(ui, /r\.enviarSolicitud/);
+  assert.match(uiMin, /enviarSolicitud/);
+  assert.match(readFileSync(path.join(RAIZ, 'js/chatbot-engine.min.js'), 'utf8'), /enviarSolicitud/);
+});

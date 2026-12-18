@@ -101,6 +101,29 @@
   }
   ajustarBarra(); window.addEventListener('resize', ajustarBarra);
 
+  /* Mientras el aviso de cookies está visible, el asistente (botón y panel) se coloca por encima de él,
+     para que no tape el campo de texto, el botón de enviar ni el botón de abrir. El aviso sigue disponible. */
+  function ajustarCookies() {
+    var b = document.querySelector('.cookies-banner'), h = 0;
+    if (b && getComputedStyle(b).display !== 'none') {
+      var r = b.getBoundingClientRect();
+      if (r.height > 0) h = Math.max(0, Math.ceil(window.innerHeight - r.top)) + 10;
+    }
+    raiz.style.setProperty('--hdc-cookies', h + 'px');
+  }
+  ajustarCookies();
+  window.addEventListener('resize', ajustarCookies);
+  if (window.MutationObserver && document.body) {
+    var bannerVisto = null;
+    new MutationObserver(function () {
+      var b = document.querySelector('.cookies-banner');
+      if (b && b !== bannerVisto && window.ResizeObserver) { bannerVisto = b; new ResizeObserver(ajustarCookies).observe(b); }
+      ajustarCookies();
+    }).observe(document.body, { childList: true });
+  }
+  document.addEventListener('DOMContentLoaded', ajustarCookies);
+  window.addEventListener('load', ajustarCookies);
+
   /* ---------- pintar mensajes ---------- */
   function boton(a) {
     var n;
@@ -224,7 +247,11 @@
         r.mensajes.forEach(function (m, i) {
           p = p.then(function () { escribiendo(true); return esperar(i === 0 ? 380 : 240); }).then(function () { escribiendo(false); pintar({ de: 'bot', m: m, fuente: r.fuente }); bajar(); });
         });
-        return p.then(function () { escribiendo(false); pintarChips(r.chips); bajar(); });
+        return p.then(function () {
+          escribiendo(false); pintarChips(r.chips); bajar();
+          // Texto escrito en el resumen pidiendo enviar («enviar», «envíalo»…): se envía igual que con el botón.
+          if (r.enviarSolicitud) enviarSolicitud(null, true);
+        });
       });
     }).catch(function () { escribiendo(false); });
     return cola;
@@ -237,11 +264,20 @@
     enviar(entrada, a.etiqueta);
   }
 
-  function enviarSolicitud(etiqueta) {
-    var f = mem.estado.flujo || mem.estado.ultimaSolicitud;
-    if (ocupado || !f || !f.datos) return;
+  function datosCompletos(f) {
+    var d = f && f.datos;
+    if (!d || !d.nombre || !(d.telefono || d.email)) return false;
+    if (f.tipo === 'urgencia') return !!d.telefono;
+    return true;
+  }
+  function enviarSolicitud(etiqueta, yaEscrito) {
+    if (ocupado) return;
+    var f = mem.estado.flujo;
+    if (!f && !yaEscrito) f = mem.estado.ultimaSolicitud;
+    if (!f || !f.datos) return;
+    if (!datosCompletos(f)) return; // nunca se envía una solicitud a la que le falten datos
     ocupado = true;
-    var it = { de: 'yo', m: { tipo: 'texto', texto: etiqueta || 'Enviar solicitud' } }; mem.hist.push(it); pintar(it); bajar();
+    if (!yaEscrito) { var it = { de: 'yo', m: { tipo: 'texto', texto: etiqueta || 'Enviar solicitud' } }; mem.hist.push(it); pintar(it); bajar(); }
     var calc = (f.conCalc || f.datos.servicio === 'Plan de mantenimiento') && f.datos.viviendas ? { viviendas: f.datos.viviendas, garajes: f.datos.garajes || 0 } : null;
     var datos = E.payloadFormSubmit(f.datos, calc, f.tipo);
     escribiendo(true);
